@@ -473,6 +473,12 @@
         </div>
       </div>
       <footer class="order-drawer__foot" id="orderFoot" hidden>
+        <div class="order-form">
+          <label class="order-form__field"><span>Name</span><input id="orderName" type="text" placeholder="Your name" autocomplete="name"></label>
+          <label class="order-form__field"><span>Phone</span><input id="orderPhone" type="tel" placeholder="0247 394 924" autocomplete="tel"></label>
+          <label class="order-form__field order-form__field--wide"><span>Delivery or pickup</span><input id="orderAddress" type="text" placeholder="Area, address or pickup point" autocomplete="street-address"></label>
+          <label class="order-form__field order-form__field--wide"><span>Note</span><textarea id="orderNote" rows="2" placeholder="Preferred time, pot size, or questions"></textarea></label>
+        </div>
         <div class="order-drawer__summary"><span>Total</span><strong id="orderSummary">0 plants</strong></div>
         <a class="btn order-send" id="orderSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> Send order on WhatsApp</a>
         <div class="order-drawer__actions">

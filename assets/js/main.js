@@ -48,6 +48,10 @@ const orderShare=document.getElementById('orderShare');
 const orderBrowse=document.getElementById('orderBrowse');
 const orderClose=document.getElementById('orderClose');
 const orderLive=document.getElementById('orderLive');
+const orderName=document.getElementById('orderName');
+const orderPhone=document.getElementById('orderPhone');
+const orderAddress=document.getElementById('orderAddress');
+const orderNote=document.getElementById('orderNote');
 
 let toastTimer;
 function showToast(message, action){
@@ -575,10 +579,19 @@ async function shareCart(){
     }
   }
 }
+function customerDetails(){
+  const parts=[];
+  if(orderName && orderName.value.trim()) parts.push(`Name: ${orderName.value.trim()}`);
+  if(orderPhone && orderPhone.value.trim()) parts.push(`Phone: ${orderPhone.value.trim()}`);
+  if(orderAddress && orderAddress.value.trim()) parts.push(`Delivery/pickup: ${orderAddress.value.trim()}`);
+  if(orderNote && orderNote.value.trim()) parts.push(`Note: ${orderNote.value.trim()}`);
+  return parts.join('\n');
+}
 function orderMessage(){
   const lines=Object.entries(order).map(([key,qty])=>`- ${plantsByImage.get(key).name} x ${qty}`);
   const total=orderTotal();
-  return `Hello FAVs HERBS/PLANTs, I would like to order:\n\n${lines.join('\n')}\n\nTotal: ${total} ${total===1?'plant':'plants'}\n\nPlease confirm availability, price and pickup or delivery.`;
+  const details=customerDetails();
+  return `Hello FAVs HERBS/PLANTs, I would like to order:\n\n${lines.join('\n')}\n\nTotal: ${total} ${total===1?'plant':'plants'}${details?'\n\n'+details:''}\n\nPlease confirm availability, price and pickup or delivery.`;
 }
 function updateCardControls(){
   document.querySelectorAll('[data-order-add]').forEach(button=>{
@@ -715,6 +728,19 @@ orderClear.addEventListener('click',()=>{
 });
 if(orderShare){
   orderShare.addEventListener('click',shareCart);
+}
+[orderName,orderPhone,orderAddress,orderNote].forEach(field=>{
+  if(field) field.addEventListener('input',syncOrderUI);
+});
+if(orderSend){
+  orderSend.addEventListener('click',event=>{
+    if(!orderName || !orderName.value.trim() || !orderPhone || !orderPhone.value.trim()){
+      event.preventDefault();
+      showToast('Please enter your name and phone number.');
+      if(orderName && !orderName.value.trim()) orderName.focus();
+      else if(orderPhone) orderPhone.focus();
+    }
+  });
 }
 
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
