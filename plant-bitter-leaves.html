@@ -178,7 +178,14 @@
           </nav>
           <div class="plant-detail__grid">
             <div class="plant-detail__media" data-reveal>
-              <img src="assets/images/bitter-leaves.webp" alt="Leafy bitter leaf plant in a terracotta pot" width="1184" height="880" decoding="async">
+              <div class="plant-slideshow" data-slideshow>
+                <div class="plant-slideshow__track">
+                  <img class="plant-slideshow__slide is-active" src="assets/images/bitter-leaves.webp" alt="Leafy bitter leaf plant in a terracotta pot" width="1184" height="880" loading="eager" decoding="async" data-slide-index="0"><img class="plant-slideshow__slide" src="assets/images/bitter-leaves-2.webp" alt="Leafy bitter leaf plant in a terracotta pot" width="1184" height="880" loading="lazy" decoding="async" data-slide-index="1">
+                </div>
+                <button class="plant-slideshow__btn plant-slideshow__btn--prev" type="button" data-slide-prev aria-label="Previous image">&#8249;</button>
+                <button class="plant-slideshow__btn plant-slideshow__btn--next" type="button" data-slide-next aria-label="Next image">&#8250;</button>
+                <div class="plant-slideshow__dots"><button class="plant-slideshow__dot is-active" type="button" data-slide-dot="0" aria-label="Show image 1"></button><button class="plant-slideshow__dot" type="button" data-slide-dot="1" aria-label="Show image 2"></button></div>
+              </div>
               <span class="product-card__badge product-card__badge--herbs">Herbs &amp; Wellness</span>
             </div>
             <div class="plant-detail__copy" data-reveal style="--reveal-delay:120ms">

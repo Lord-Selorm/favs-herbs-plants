@@ -389,6 +389,7 @@ function renderPlantPage(){
   }
   const name=escapeHtml(plant.name);
   const label=CATEGORY_LABELS[plant.category];
+  const images=(Array.isArray(plant.images) && plant.images.length)?plant.images:[plant.image];
   document.title=`${plant.name} | Planting & Care | FAVs HERBS/PLANTs`;
   const meta=document.querySelector('meta[name="description"]');
   if(meta) meta.content=`How to plant and care for ${plant.name} (${plant.botanical}). See light, water, planting steps and safety notes from FAVs HERBS/PLANTs.`;
@@ -407,7 +408,14 @@ function renderPlantPage(){
         </nav>
         <div class="plant-detail__grid">
           <div class="plant-detail__media" data-reveal>
-            <img src="assets/images/${plant.image}.webp" alt="${escapeHtml(plant.alt)}" width="1184" height="880" decoding="async">
+            <div class="plant-slideshow" data-slideshow>
+              <div class="plant-slideshow__track">
+                ${images.map((img,i)=>`<img class="plant-slideshow__slide${i===0?' is-active':''}" src="assets/images/${img}.webp" alt="${escapeHtml(plant.alt)}" width="1184" height="880" loading="${i===0?'eager':'lazy'}" decoding="async" data-slide-index="${i}">`).join('')}
+              </div>
+              ${images.length>1?`<button class="plant-slideshow__btn plant-slideshow__btn--prev" type="button" data-slide-prev aria-label="Previous image">&#8249;</button>
+              <button class="plant-slideshow__btn plant-slideshow__btn--next" type="button" data-slide-next aria-label="Next image">&#8250;</button>
+              <div class="plant-slideshow__dots">${images.map((_,i)=>`<button class="plant-slideshow__dot${i===0?' is-active':''}" type="button" data-slide-dot="${i}" aria-label="Show image ${i+1}"></button>`).join('')}</div>`:''}
+            </div>
             <span class="product-card__badge product-card__badge--${plant.category}">${escapeHtml(label)}</span>
           </div>
           <div class="plant-detail__copy" data-reveal style="--reveal-delay:120ms">
@@ -869,6 +877,25 @@ initMatcher();
 renderCareDirectory();
 renderSafetyPlants();
 renderPlantPage();
+function initSlideshows(){
+  document.querySelectorAll('[data-slideshow]').forEach(root=>{
+    const slides=root.querySelectorAll('[data-slide-index]');
+    const dots=root.querySelectorAll('[data-slide-dot]');
+    const prev=root.querySelector('[data-slide-prev]');
+    const next=root.querySelector('[data-slide-next]');
+    if(!slides.length) return;
+    let idx=0;
+    function show(i){
+      idx=(i+slides.length)%slides.length;
+      slides.forEach((s,j)=>s.classList.toggle('is-active',j===idx));
+      dots.forEach((d,j)=>d.classList.toggle('is-active',j===idx));
+    }
+    if(prev) prev.addEventListener('click',()=>show(idx-1));
+    if(next) next.addEventListener('click',()=>show(idx+1));
+    dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
+  });
+}
+initSlideshows();
 if(productGrid){
   applyShopUrl();
 }

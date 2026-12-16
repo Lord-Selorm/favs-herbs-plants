@@ -6,6 +6,19 @@ const catalog = require('../src/data/plants');
 const render = require('../src/render');
 
 const { plants, featuredImages } = catalog;
+// Auto-detect extra images: a plant's `images` array includes its primary slug
+// plus any `<slug>-2.webp`, `<slug>-3.webp`, ... files found in assets/images.
+const imageDir = path.join(process.cwd(), 'assets', 'images');
+function imagesFor(slug) {
+  const list = [slug];
+  let n = 2;
+  while (fs.existsSync(path.join(imageDir, `${slug}-${n}.webp`))) {
+    list.push(`${slug}-${n}`);
+    n++;
+  }
+  return list;
+}
+for (const plant of plants) plant.images = imagesFor(plant.image);
 const byImage = new Map(plants.map(plant => [plant.image, plant]));
 const categoriesOrder = config.categoriesOrder;
 

@@ -10,7 +10,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A fragrant kitchen herb with soft green leaves. Pinch fresh leaves for sauces, teas and everyday cooking.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "akukowesa akoko besa sweet basil kitchen herb"
+      "keywords": "akukowesa akoko besa sweet basil kitchen herb",
+      "images": [
+        "basil",
+        "basil-2"
+      ]
     },
     {
       "name": "Ancient Pigeon Wing (Blue Tea)",
@@ -21,7 +25,11 @@ window.FAVS_PLANT_DATA = {
       "description": "Vivid cobalt-blue flowers on a gentle climbing vine. Dry the petals to brew a beautiful blue tea.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "blue tea butterfly pea pigeon wing"
+      "keywords": "blue tea butterfly pea pigeon wing",
+      "images": [
+        "pigeon-wing",
+        "pigeon-wing-2"
+      ]
     },
     {
       "name": "Pomegranate",
@@ -32,7 +40,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A generous fruit tree with glossy leaves and jewel-like ruby seeds. Grow it in a sunny garden or a large pot.",
       "light": "Full sun",
       "water": "Moderate water",
-      "keywords": "pomegranate fruit tree garden"
+      "keywords": "pomegranate fruit tree garden",
+      "images": [
+        "pomegranate",
+        "pomegranate-2"
+      ]
     },
     {
       "name": "ZZ Plant",
@@ -44,7 +56,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Low to bright light",
       "water": "Low water",
       "safety": "Toxic if chewed or eaten. Sap can irritate skin and eyes. Keep away from children and pets.",
-      "keywords": "zz plant indoor ornamental toxic"
+      "keywords": "zz plant indoor ornamental toxic",
+      "images": [
+        "zz-plant",
+        "zz-plant-2"
+      ]
     },
     {
       "name": "Kportsima (Newbouldia)",
@@ -55,7 +71,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A treasured West African tree with glossy, wavy-edged leaves and clusters of lilac trumpet flowers. It is often planted as a living fence, shade tree or bold ornamental.",
       "light": "Full sun",
       "water": "Moderate water",
-      "keywords": "kportsima newbouldia laevis boundary tree living fence"
+      "keywords": "kportsima newbouldia laevis boundary tree living fence",
+      "images": [
+        "kportsima",
+        "kportsima-2"
+      ]
     },
     {
       "name": "Aloe Vera",
@@ -67,7 +87,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Bright light",
       "water": "Low water",
       "safety": "The yellow sap can irritate skin and cause stomach upset if eaten. Keep away from young children and pets.",
-      "keywords": "aloe vera succulent"
+      "keywords": "aloe vera succulent",
+      "images": [
+        "aloe-vera",
+        "aloe-vera-2"
+      ]
     },
     {
       "name": "Aidon Fruit (Pr3k3s3)",
@@ -78,7 +102,11 @@ window.FAVS_PLANT_DATA = {
       "description": "The famous Prekese pod, with its sweet, smoky aroma. A prized West African tree for soups, spices and traditional use.",
       "light": "Full sun",
       "water": "Moderate to high water",
-      "keywords": "aidan aidon prekese pr3k3s3 tetrapleura tetraptera"
+      "keywords": "aidan aidon prekese pr3k3s3 tetrapleura tetraptera",
+      "images": [
+        "aidan-fruit",
+        "aidan-fruit-2"
+      ]
     },
     {
       "name": "Ashoka (False Ashoka)",
@@ -89,7 +117,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A tall, graceful evergreen tree with long, narrow, wavy leaves that hang like a curtain. It makes an elegant screen or avenue tree in warm, sunny gardens. Also called mast tree.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "ashoka false ashoka mast tree polyalthia longifolia monoon longifolium ornamental tree"
+      "keywords": "ashoka false ashoka mast tree polyalthia longifolia monoon longifolium ornamental tree",
+      "images": [
+        "ashoka",
+        "ashoka-2"
+      ]
     },
     {
       "name": "Lavender",
@@ -100,7 +132,11 @@ window.FAVS_PLANT_DATA = {
       "description": "Fragrant purple flower spikes that calm the senses. Wonderful in pots, sunny borders, teas and dried bunches.",
       "light": "Full sun",
       "water": "Low to moderate water",
-      "keywords": "lavender flowers calm tea"
+      "keywords": "lavender flowers calm tea",
+      "images": [
+        "lavender",
+        "lavender-2"
+      ]
     },
     {
       "name": "Moringa",
@@ -111,7 +147,11 @@ window.FAVS_PLANT_DATA = {
       "description": "The much-loved miracle tree, grown for its nutrient-rich leaves and pods. A must-have for wellness gardens.",
       "light": "Full sun",
       "water": "Moderate water",
-      "keywords": "moringa miracle tree wellness"
+      "keywords": "moringa miracle tree wellness",
+      "images": [
+        "moringa",
+        "moringa-2"
+      ]
     },
     {
       "name": "Guava",
@@ -122,7 +162,11 @@ window.FAVS_PLANT_DATA = {
       "description": "Sweet, fragrant pink guavas fresh from your own tree. A fast grower that loves warmth and sunshine.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "guava psidium fruit tree"
+      "keywords": "guava psidium fruit tree",
+      "images": [
+        "guava",
+        "guava-2"
+      ]
     },
     {
       "name": "Taimewu (Plant of Life)",
@@ -134,7 +178,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Bright light",
       "water": "Low to moderate water",
       "safety": "Toxic if eaten, especially to pets and farm animals. Keep away from children and pets.",
-      "keywords": "taimewu plant of life kalanchoe bryophyllum toxic"
+      "keywords": "taimewu plant of life kalanchoe bryophyllum toxic",
+      "images": [
+        "taimewu",
+        "taimewu-2"
+      ]
     },
     {
       "name": "Red Rose",
@@ -146,7 +194,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "safety": "Thorns can scratch. Wear gloves when pruning and keep away from young children.",
-      "keywords": "red rose rosa flowers gift garden thorny"
+      "keywords": "red rose rosa flowers gift garden thorny",
+      "images": [
+        "red-rose",
+        "red-rose-2"
+      ]
     },
     {
       "name": "Lemon / Lime",
@@ -157,7 +209,11 @@ window.FAVS_PLANT_DATA = {
       "description": "Bright citrus for drinks, cooking and a fresh fragrance in the garden. Grow in a sunny spot and pick as needed.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "lemon lime citrus"
+      "keywords": "lemon lime citrus",
+      "images": [
+        "lemon-lime",
+        "lemon-lime-2"
+      ]
     },
     {
       "name": "Spear Mint",
@@ -168,7 +224,11 @@ window.FAVS_PLANT_DATA = {
       "description": "Cool, bright and refreshing. A fast-growing herb for teas, drinks, salads and a fresh garden scent.",
       "light": "Full sun to part shade",
       "water": "Keep moist",
-      "keywords": "spear mint mentha spicata"
+      "keywords": "spear mint mentha spicata",
+      "images": [
+        "spear-mint",
+        "spear-mint-2"
+      ]
     },
     {
       "name": "Yesumoja (Lucky Bamboo)",
@@ -180,7 +240,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Bright, indirect light",
       "water": "Keep roots moist",
       "safety": "Toxic to pets if eaten, and the sap can irritate skin. Keep away from children and pets.",
-      "keywords": "yesumoja lucky bamboo dracaena toxic"
+      "keywords": "yesumoja lucky bamboo dracaena toxic",
+      "images": [
+        "lucky-bamboo",
+        "lucky-bamboo-2"
+      ]
     },
     {
       "name": "Bitter Leaves",
@@ -191,7 +255,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A hardy leafy green with a distinct bitter taste. A familiar garden herb used in many traditional dishes and remedies.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "bitter leaves vernonia amygdalina"
+      "keywords": "bitter leaves vernonia amygdalina",
+      "images": [
+        "bitter-leaves",
+        "bitter-leaves-2"
+      ]
     },
     {
       "name": "Coconut (Sapling)",
@@ -202,7 +270,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A young coconut palm sapling with graceful green fronds, ready to plant in a large garden or wide pot. Available as a sapling, not only as fruit.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "coconut sapling plant palm cocos nucifera seedling fruit tree tropical"
+      "keywords": "coconut sapling plant palm cocos nucifera seedling fruit tree tropical",
+      "images": [
+        "coconut",
+        "coconut-2"
+      ]
     },
     {
       "name": "Red/Green Tetrofa (Croton)",
@@ -214,7 +286,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Bright light",
       "water": "Moderate water",
       "safety": "Sap can irritate skin and eyes, and the plant is toxic if eaten. Keep away from children and pets.",
-      "keywords": "tetrofa croton codiaeum variegatum red green foliage ornamental josephs coat toxic"
+      "keywords": "tetrofa croton codiaeum variegatum red green foliage ornamental josephs coat toxic",
+      "images": [
+        "tetrofa",
+        "tetrofa-2"
+      ]
     },
     {
       "name": "Scent Leaves",
@@ -225,7 +301,11 @@ window.FAVS_PLANT_DATA = {
       "description": "Also called African basil or clove basil. Its aromatic leaves add a deep, spicy scent to soups, teas and home remedies.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "scent leaves ocimum gratissimum african basil"
+      "keywords": "scent leaves ocimum gratissimum african basil",
+      "images": [
+        "scent-leaves",
+        "scent-leaves-2"
+      ]
     },
     {
       "name": "Hibiscus (Sobolo)",
@@ -236,7 +316,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A sun-loving shrub grown for its bright red, fleshy calyces. Use them to make sobolo, a refreshing deep-red drink, or enjoy the plant as a tropical garden beauty.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "hibiscus sobolo roselle hibiscus sabdariffa red calyces drink"
+      "keywords": "hibiscus sobolo roselle hibiscus sabdariffa red calyces drink",
+      "images": [
+        "hibiscus",
+        "hibiscus-2"
+      ]
     },
     {
       "name": "Jetrofa (Physic Nut)",
@@ -248,7 +332,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Low to moderate water",
       "safety": "All parts are toxic if eaten, especially the seeds. Sap can irritate skin and eyes. Keep away from children and pets.",
-      "keywords": "jetrofa jatropha curcas physic nut poisonous toxic hedge"
+      "keywords": "jetrofa jatropha curcas physic nut poisonous toxic hedge",
+      "images": [
+        "jetrofa",
+        "jetrofa-2"
+      ]
     },
     {
       "name": "Bolde",
@@ -260,7 +348,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Bright light",
       "water": "Moderate water",
       "safety": "Use the leaves as tea only in small amounts and for short periods. Avoid if pregnant, breastfeeding or if you have liver or bile problems.",
-      "keywords": "bolde boldo peumus boldus tea caution"
+      "keywords": "bolde boldo peumus boldus tea caution",
+      "images": [
+        "bolde",
+        "bolde-2"
+      ]
     },
     {
       "name": "Soursop (Graviola)",
@@ -271,7 +363,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A lush tropical tree with large, spiky green fruit and creamy-sweet flesh. A rewarding choice for warm gardens.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "soursop graviola annona muricata"
+      "keywords": "soursop graviola annona muricata",
+      "images": [
+        "soursop",
+        "soursop-2"
+      ]
     },
     {
       "name": "Cotton Plant",
@@ -282,7 +378,11 @@ window.FAVS_PLANT_DATA = {
       "description": "Soft white bolls burst from papery husks on this sun-loving plant. A charming and unusual addition to a bright, warm garden.",
       "light": "Full sun",
       "water": "Moderate water",
-      "keywords": "cotton plant gossypium"
+      "keywords": "cotton plant gossypium",
+      "images": [
+        "cotton-plant",
+        "cotton-plant-2"
+      ]
     },
     {
       "name": "Snake Plant",
@@ -294,7 +394,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Low to bright light",
       "water": "Low water",
       "safety": "Toxic if eaten, and the sap can irritate skin. Keep away from children and pets.",
-      "keywords": "snake plant sansevieria dracaena toxic"
+      "keywords": "snake plant sansevieria dracaena toxic",
+      "images": [
+        "snake-plant",
+        "snake-plant-2"
+      ]
     },
     {
       "name": "Oleander",
@@ -306,7 +410,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Low to moderate water",
       "safety": "All parts are toxic if eaten, and the sap can irritate skin and eyes. Keep away from children and pets.",
-      "keywords": "oleander nerium toxic poisonous pink flowers hedge"
+      "keywords": "oleander nerium toxic poisonous pink flowers hedge",
+      "images": [
+        "oleander",
+        "oleander-2"
+      ]
     },
     {
       "name": "Crown of Thorns",
@@ -318,7 +426,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun to bright light",
       "water": "Low water",
       "safety": "Thorns can scratch. Sap can irritate skin and eyes, and the plant is toxic if eaten. Keep away from children and pets.",
-      "keywords": "crown of thorns euphorbia milii succulent thorny"
+      "keywords": "crown of thorns euphorbia milii succulent thorny",
+      "images": [
+        "crown-of-thorns",
+        "crown-of-thorns-2"
+      ]
     },
     {
       "name": "Night-blooming Jasmine",
@@ -330,7 +442,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun to part shade",
       "water": "Regular water",
       "safety": "All parts are toxic if eaten. Keep away from children and pets.",
-      "keywords": "night blooming jasmine cestrum nocturnum lady of the night fragrant"
+      "keywords": "night blooming jasmine cestrum nocturnum lady of the night fragrant",
+      "images": [
+        "night-blooming-jasmine",
+        "night-blooming-jasmine-2"
+      ]
     },
     {
       "name": "Nyanya (Bitter Gourd)",
@@ -341,7 +457,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A fast-growing climbing vine with lobed leaves and bumpy green fruit. Grow it on a trellis or fence in a sunny spot for a productive garden vine.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "nyanya nyenya nyanyra bitter melon bitter gourd momordica charantia climbing vine"
+      "keywords": "nyanya nyenya nyanyra bitter melon bitter gourd momordica charantia climbing vine",
+      "images": [
+        "nyanya",
+        "nyanya-2"
+      ]
     },
     {
       "name": "Noni",
@@ -352,7 +472,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A small tropical evergreen tree with large, glossy leaves and bumpy pale fruit. It has a long history of traditional medicinal use in the Pacific and beyond.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "noni morinda citrifolia indian mulberry fruit tree medicinal"
+      "keywords": "noni morinda citrifolia indian mulberry fruit tree medicinal",
+      "images": [
+        "noni",
+        "noni-2"
+      ]
     },
     {
       "name": "Sunflower",
@@ -363,7 +487,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A tall, cheerful flower with a large golden head that turns to follow the sun. Grow it in a sunny garden bed or a big pot and enjoy its bright blooms.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "sunflower helianthus annuus yellow flower seeds"
+      "keywords": "sunflower helianthus annuus yellow flower seeds",
+      "images": [
+        "sunflower",
+        "sunflower-2"
+      ]
     },
     {
       "name": "Yellow Oleander",
@@ -375,7 +503,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Low to moderate water",
       "safety": "All parts are toxic if eaten, and the sap can irritate skin and eyes. Keep away from children and pets.",
-      "keywords": "yellow oleander cascabela thevetia thevetia peruviana toxic yellow flowers"
+      "keywords": "yellow oleander cascabela thevetia thevetia peruviana toxic yellow flowers",
+      "images": [
+        "yellow-oleander",
+        "yellow-oleander-2"
+      ]
     },
     {
       "name": "Bellyache Bush",
@@ -387,7 +519,11 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Low to moderate water",
       "safety": "Toxic if eaten, and the sap can irritate skin and eyes. Keep away from children and pets.",
-      "keywords": "bellyache bush jatropha gossypiifolia cotton leaf physic nut toxic red flowers"
+      "keywords": "bellyache bush jatropha gossypiifolia cotton leaf physic nut toxic red flowers",
+      "images": [
+        "bellyache-bush",
+        "bellyache-bush-2"
+      ]
     },
     {
       "name": "Candle Bush",
@@ -398,7 +534,11 @@ window.FAVS_PLANT_DATA = {
       "description": "A fast-growing shrub with large, neat leaflets and tall yellow flower spikes that look like candles. Also called ringworm bush, it is well known in traditional medicine.",
       "light": "Full sun",
       "water": "Regular water",
-      "keywords": "candle bush senna alata ringworm bush candelabra yellow flowers medicinal"
+      "keywords": "candle bush senna alata ringworm bush candelabra yellow flowers medicinal",
+      "images": [
+        "candle-bush",
+        "candle-bush-2"
+      ]
     },
     {
       "name": "Bonto (Tobacco)",
@@ -410,7 +550,41 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "safety": "All parts contain nicotine and are toxic if eaten. Nicotine can pass into the body through the skin when handling wet leaves. Keep away from children and pets.",
-      "keywords": "bonto tawa tobacco nicotiana tabacum poisonous nicotine traditional herb"
+      "keywords": "bonto tawa tobacco nicotiana tabacum poisonous nicotine traditional herb",
+      "images": [
+        "bonto",
+        "bonto-2"
+      ]
+    },
+    {
+      "name": "Pear",
+      "botanical": "Pyrus communis",
+      "category": "fruits",
+      "image": "pear",
+      "alt": "Golden-green pears hanging from a leafy branch",
+      "description": "Sweet, juicy pears with a soft, buttery flesh. A rewarding fruit tree for a sunny garden or large pot.",
+      "light": "Full sun",
+      "water": "Regular water",
+      "keywords": "pear pyrus communis fruit tree",
+      "images": [
+        "pear",
+        "pear-2"
+      ]
+    },
+    {
+      "name": "Holy Basil (Tulsi)",
+      "botanical": "Ocimum tenuiflorum",
+      "category": "herbs",
+      "image": "holy-basil",
+      "alt": "Holy basil (tulsi) plant with green leaves and purple-tinged stems in a terracotta pot",
+      "description": "A sacred, aromatic herb with a warm, clove-like scent. Grown for teas, worship and everyday wellness.",
+      "light": "Full sun",
+      "water": "Regular water",
+      "keywords": "holy basil tulsi ocimum tenuiflorum sacred herb tea wellness",
+      "images": [
+        "holy-basil",
+        "holy-basil-2"
+      ]
     }
   ],
   "categories": {

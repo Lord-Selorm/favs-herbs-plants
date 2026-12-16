@@ -411,6 +411,28 @@ const plants = [
     water: 'Regular water',
     safety: 'All parts contain nicotine and are toxic if eaten. Nicotine can pass into the body through the skin when handling wet leaves. Keep away from children and pets.',
     keywords: 'bonto tawa tobacco nicotiana tabacum poisonous nicotine traditional herb'
+  },
+  {
+    name: 'Pear',
+    botanical: 'Pyrus communis',
+    category: 'fruits',
+    image: 'pear',
+    alt: 'Golden-green pears hanging from a leafy branch',
+    description: 'Sweet, juicy pears with a soft, buttery flesh. A rewarding fruit tree for a sunny garden or large pot.',
+    light: 'Full sun',
+    water: 'Regular water',
+    keywords: 'pear pyrus communis fruit tree'
+  },
+  {
+    name: 'Holy Basil (Tulsi)',
+    botanical: 'Ocimum tenuiflorum',
+    category: 'herbs',
+    image: 'holy-basil',
+    alt: 'Holy basil (tulsi) plant with green leaves and purple-tinged stems in a terracotta pot',
+    description: 'A sacred, aromatic herb with a warm, clove-like scent. Grown for teas, worship and everyday wellness.',
+    light: 'Full sun',
+    water: 'Regular water',
+    keywords: 'holy basil tulsi ocimum tenuiflorum sacred herb tea wellness'
   }
 ];
 

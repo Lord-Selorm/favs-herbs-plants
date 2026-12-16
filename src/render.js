@@ -149,6 +149,7 @@ function faqItems(faqs) {
 function plantDetailContent(plant, plants, config) {
   const name = escapeHtml(plant.name);
   const label = escapeHtml(config.categories[plant.category]);
+  const images = (Array.isArray(plant.images) && plant.images.length) ? plant.images : [plant.image];
   const related = plants.filter(item => item.category === plant.category && item.image !== plant.image).slice(0, 4);
   const careNote = plant.safety
     ? `<div class="plant-safety"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alert"></use></svg><div><strong>Safety note</strong><p>${escapeHtml(plant.safety)}</p></div></div>`
@@ -164,7 +165,14 @@ function plantDetailContent(plant, plants, config) {
           </nav>
           <div class="plant-detail__grid">
             <div class="plant-detail__media" data-reveal>
-              <img src="assets/images/${plant.image}.webp" alt="${escapeHtml(plant.alt)}" width="1184" height="880" decoding="async">
+              <div class="plant-slideshow" data-slideshow>
+                <div class="plant-slideshow__track">
+                  ${images.map((img, i) => `<img class="plant-slideshow__slide${i === 0 ? ' is-active' : ''}" src="assets/images/${img}.webp" alt="${escapeHtml(plant.alt)}" width="1184" height="880" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" data-slide-index="${i}">`).join('')}
+                </div>
+                ${images.length > 1 ? `<button class="plant-slideshow__btn plant-slideshow__btn--prev" type="button" data-slide-prev aria-label="Previous image">&#8249;</button>
+                <button class="plant-slideshow__btn plant-slideshow__btn--next" type="button" data-slide-next aria-label="Next image">&#8250;</button>
+                <div class="plant-slideshow__dots">${images.map((_, i) => `<button class="plant-slideshow__dot${i === 0 ? ' is-active' : ''}" type="button" data-slide-dot="${i}" aria-label="Show image ${i + 1}"></button>`).join('')}</div>` : ''}
+              </div>
               <span class="product-card__badge product-card__badge--${plant.category}">${label}</span>
             </div>
             <div class="plant-detail__copy" data-reveal style="--reveal-delay:120ms">
