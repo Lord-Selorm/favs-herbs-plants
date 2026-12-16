@@ -44,6 +44,7 @@ const orderFoot=document.getElementById('orderFoot');
 const orderSummary=document.getElementById('orderSummary');
 const orderSend=document.getElementById('orderSend');
 const orderClear=document.getElementById('orderClear');
+const orderShare=document.getElementById('orderShare');
 const orderBrowse=document.getElementById('orderBrowse');
 const orderClose=document.getElementById('orderClose');
 const orderLive=document.getElementById('orderLive');
@@ -483,6 +484,62 @@ function saveOrder(){
 function orderTotal(){
   return Object.values(order).reduce((sum,qty)=>sum+qty,0);
 }
+const CART_PARAM='cart';
+function cartToParam(){
+  return Object.entries(order).map(([key,qty])=>`${encodeURIComponent(key)}:${qty}`).join(',');
+}
+function applyCartFromUrl(){
+  const params=new URLSearchParams(location.search);
+  const raw=params.get(CART_PARAM);
+  if(!raw) return false;
+  let changed=false;
+  const clean={};
+  raw.split(',').forEach(part=>{
+    const [keyRaw,qtyRaw]=part.split(':');
+    const key=decodeURIComponent((keyRaw||'').trim());
+    const qty=Math.floor(Number(qtyRaw));
+    if(plantsByImage.has(key) && qty>=1){
+      clean[key]=Math.min(qty,MAX_QTY);
+      changed=true;
+    }
+  });
+  if(changed){
+    order=clean;
+    saveOrder();
+    syncOrderUI();
+    showToast('Cart loaded from shared link.', {label:'View cart', onClick:openOrder});
+  }
+  return changed;
+}
+function cartShareUrl(){
+  const url=new URL(location.href);
+  const param=cartToParam();
+  if(param) url.searchParams.set(CART_PARAM,param);
+  else url.searchParams.delete(CART_PARAM);
+  return url.toString();
+}
+async function shareCart(){
+  const url=cartShareUrl();
+  if(!Object.keys(order).length){
+    showToast('Your cart is empty.');
+    return;
+  }
+  try{
+    if(navigator.share){
+      await navigator.share({title:'FAVs HERBS/PLANTs cart', text:'My plant cart from FAVs HERBS/PLANTs', url});
+      showToast('Cart link shared.');
+      return;
+    }
+  }catch(error){
+    if(error && error.name==='AbortError') return;
+  }
+  try{
+    await navigator.clipboard.writeText(url);
+    showToast('Cart link copied.');
+  }catch{
+    showToast('Copy this link: '+url);
+  }
+}
 function orderMessage(){
   const lines=Object.entries(order).map(([key,qty])=>`- ${plantsByImage.get(key).name} x ${qty}`);
   const total=orderTotal();
@@ -616,6 +673,9 @@ orderClear.addEventListener('click',()=>{
   showToast('Cart cleared.');
   orderBrowse.focus();
 });
+if(orderShare){
+  orderShare.addEventListener('click',shareCart);
+}
 
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setCategory(category,shouldScroll=false){
@@ -784,6 +844,7 @@ renderPlantPage();
 if(productGrid){
   applyShopUrl();
 }
+applyCartFromUrl();
 syncOrderUI();
 initReveal();
 initCounters();
