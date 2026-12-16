@@ -822,6 +822,67 @@ svg { flex: none; }
   font-weight: 500;
   letter-spacing: .01em;
 }
+.shop__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 22px;
+}
+.shop__options .shop__count { margin: 0; }
+.safety-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 15px 7px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #FFFDF9;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  user-select: none;
+  transition: background .25s, color .25s, border-color .25s, box-shadow .25s;
+}
+.safety-switch:hover { border-color: var(--ink); box-shadow: var(--shadow-sm); }
+.safety-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.safety-switch__track {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(23, 61, 43, .18);
+  transition: background .25s;
+}
+.safety-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFDF9;
+  box-shadow: 0 2px 5px rgba(15, 42, 30, .25);
+  transition: transform .25s ease, background .25s;
+}
+.safety-switch input:checked + .safety-switch__track { background: var(--ink); }
+.safety-switch input:checked + .safety-switch__track .safety-switch__thumb { transform: translateX(16px); }
+.safety-switch input:focus-visible + .safety-switch__track { box-shadow: 0 0 0 4px rgba(23, 61, 43, .18); }
+.safety-switch.is-active { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.safety-switch.is-active:hover { border-color: var(--ink); }
+.safety-switch.is-active input:checked + .safety-switch__track { background: var(--cream); }
+.safety-switch.is-active input:checked + .safety-switch__track .safety-switch__thumb { background: var(--ink); transform: translateX(16px); }
+.safety-switch.is-active input:focus-visible + .safety-switch__track { box-shadow: 0 0 0 4px rgba(246, 241, 231, .28); }
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
@@ -2406,4 +2467,5 @@ body.order-open { overflow: hidden; }
   .floating-leaf { animation: none; }
   .faq-item__body { animation: none; }
   .scroll-progress span { transition: none; }
+  .safety-switch, .safety-switch__track, .safety-switch__thumb { transition: none; }
 }

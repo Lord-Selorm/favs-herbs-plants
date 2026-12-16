@@ -209,15 +209,15 @@ const plants = [
     keywords: 'bitter leaves vernonia amygdalina'
   },
   {
-    name: 'Coconut',
+    name: 'Coconut (Sapling)',
     botanical: 'Cocos nucifera',
     category: 'fruits',
     image: 'coconut',
-    alt: 'Green coconuts, one split open, beside a palm frond',
-    description: 'A tropical icon with graceful fronds and refreshing fruit. Perfect for large gardens and warm, sunny landscapes.',
+    alt: 'Young coconut palm sapling with long green fronds growing in a black nursery grow bag',
+    description: 'A young coconut palm sapling with graceful green fronds, ready to plant in a large garden or wide pot. Available as a sapling, not only as fruit.',
     light: 'Full sun',
     water: 'Regular water',
-    keywords: 'coconut cocos nucifera tropical'
+    keywords: 'coconut sapling plant palm cocos nucifera seedling fruit tree tropical'
   },
   {
     name: 'Red/Green Tetrofa (Croton)',
@@ -435,8 +435,9 @@ function escapeHtml(value){
   return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
-let state={category:'all',query:''};
+let state={category:'all',query:'',hideSafety:false};
 const searchInput=document.getElementById('plantSearch');
+const hideSafetyToggle=document.getElementById('hideSafety');
 const searchClear=document.getElementById('searchClear');
 const resultsCount=document.getElementById('resultsCount');
 const productGrid=document.getElementById('productGrid');
@@ -460,6 +461,7 @@ function normalize(value){
 }
 function isVisible(p){
   if(state.category!=='all' && p.category!==state.category) return false;
+  if(state.hideSafety && p.safety) return false;
   const q=normalize(state.query.trim());
   if(!q) return true;
   const haystack=normalize([p.name,p.botanical,p.description,CATEGORY_LABELS[p.category],p.safety||'',p.keywords||''].join(' '));
@@ -501,9 +503,17 @@ function card(p,index){
 function renderProducts(){
   const visible=plants.filter(isVisible);
   productGrid.innerHTML=visible.map((p,i)=>card(p,i)).join('');
-  resultsCount.textContent=visible.length===0
-    ? `No plants found for "${state.query.trim()}"`
-    : (state.category==='all' && !state.query.trim() ? `Showing all ${plants.length} plants` : `Showing ${visible.length} of ${plants.length} plants`);
+  const hasQuery=Boolean(state.query.trim());
+  let summary;
+  if(visible.length===0){
+    summary=hasQuery?`No plants found for "${state.query.trim()}"`:'No plants match these filters';
+  }else if(state.category==='all' && !hasQuery && !state.hideSafety){
+    summary=`Showing all ${plants.length} plants`;
+  }else{
+    summary=`Showing ${visible.length} of ${plants.length} plants`;
+  }
+  if(state.hideSafety) summary+=' (safety-note plants hidden)';
+  resultsCount.textContent=summary;
   shopEmpty.hidden=visible.length!==0;
   updateCardControls();
 }
@@ -851,6 +861,19 @@ function setCategory(category,shouldScroll=false){
   }
 }
 function updateSearchClear(){searchClear.hidden=!state.query.trim();}
+function syncSafetySwitch(){
+  if(!hideSafetyToggle) return;
+  hideSafetyToggle.checked=state.hideSafety;
+  const label=hideSafetyToggle.closest('.safety-switch');
+  if(label) label.classList.toggle('is-active',state.hideSafety);
+}
+if(hideSafetyToggle){
+  hideSafetyToggle.addEventListener('change',()=>{
+    state.hideSafety=hideSafetyToggle.checked;
+    syncSafetySwitch();
+    renderProducts();
+  });
+}
 if(searchInput){
   searchInput.addEventListener('input',()=>{
     state.query=searchInput.value;
@@ -881,6 +904,8 @@ if(resetFilters){
   resetFilters.addEventListener('click',()=>{
     searchInput.value='';
     state.query='';
+    state.hideSafety=false;
+    syncSafetySwitch();
     updateSearchClear();
     setCategory('all');
   });
