@@ -1,4 +1,4 @@
-const PHONE_INTL = '233247394924';
+const PHONE_INTL = '233531288146';
 const GENERAL_MESSAGE = 'Hello FAVs HERBS/PLANTs, I would like to ask about your plants.';
 const ORDER_KEY = 'favs-order-list';
 const MAX_QTY = 99;
