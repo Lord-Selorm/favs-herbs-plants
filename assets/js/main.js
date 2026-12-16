@@ -885,14 +885,30 @@ function initSlideshows(){
     const next=root.querySelector('[data-slide-next]');
     if(!slides.length) return;
     let idx=0;
+    let timer=null;
+    let stopped=false;
     function show(i){
       idx=(i+slides.length)%slides.length;
       slides.forEach((s,j)=>s.classList.toggle('is-active',j===idx));
       dots.forEach((d,j)=>d.classList.toggle('is-active',j===idx));
     }
-    if(prev) prev.addEventListener('click',()=>show(idx-1));
-    if(next) next.addEventListener('click',()=>show(idx+1));
-    dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
+    function stop(){
+      if(timer){ window.clearInterval(timer); timer=null; }
+      stopped=true;
+    }
+    function start(){
+      if(stopped || reduceMotion || slides.length<2 || timer) return;
+      timer=window.setInterval(()=>show(idx+1),3000);
+    }
+    if(prev) prev.addEventListener('click',()=>{ stop(); show(idx-1); });
+    if(next) next.addEventListener('click',()=>{ stop(); show(idx+1); });
+    dots.forEach((d,i)=>d.addEventListener('click',()=>{ stop(); show(i); }));
+    // Pause while the pointer or focus is on the slideshow.
+    root.addEventListener('mouseenter',()=>{ if(timer){ window.clearInterval(timer); timer=null; } });
+    root.addEventListener('mouseleave',()=>{ if(!stopped) start(); });
+    root.addEventListener('focusin',()=>{ if(timer){ window.clearInterval(timer); timer=null; } });
+    root.addEventListener('focusout',()=>{ if(!stopped) start(); });
+    start();
   });
 }
 initSlideshows();
