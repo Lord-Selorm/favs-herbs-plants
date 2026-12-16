@@ -178,13 +178,13 @@ function plantDetailContent(plant, plants, config) {
               </div>
               ${careNote}
               <div class="plant-actions">
-                <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to order list"><span class="point-hand" aria-hidden="true">👉</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bag"></use></svg> Add to order list</button>
+                <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to order list"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bag"></use></svg> Add to order list</button>
                 <div class="qty qty--large" data-order-qty="${plant.image}" hidden>
                   <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
                   <span data-order-value>0</span>
                   <button type="button" data-order-step="${plant.image}" data-step="1" aria-label="Add one ${name}">+</button>
                 </div>
-                <a class="btn btn--ghost plant-actions__ask" href="${waLink(plant.name, config.phoneIntl)}" target="_blank" rel="noopener"><span class="point-hand" aria-hidden="true">👉</span> ${waIcon} Ask on WhatsApp</a>
+                <a class="btn btn--ghost plant-actions__ask" href="${waLink(plant.name, config.phoneIntl)}" target="_blank" rel="noopener">${waIcon} Ask on WhatsApp</a>
               </div>
               <p class="plant-detail__note">We confirm prices, pot sizes and pickup or delivery on WhatsApp. <a href="care.html#safety">Read plant safety tips</a>.</p>
             </div>
