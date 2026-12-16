@@ -492,6 +492,14 @@ function applyCartFromUrl(){
   const params=new URLSearchParams(location.search);
   const raw=params.get(CART_PARAM);
   if(!raw) return false;
+  // Merge a shared cart only once per link, even on refresh.
+  const appliedKey='favs-cart-applied';
+  try{
+    if(window.sessionStorage && sessionStorage.getItem(appliedKey)===raw){
+      stripCartParam();
+      return false;
+    }
+  }catch{}
   let added=false;
   raw.split(',').forEach(part=>{
     const [keyRaw,qtyRaw]=part.split(':');
@@ -506,12 +514,23 @@ function applyCartFromUrl(){
       }
     }
   });
+  try{ if(window.sessionStorage) sessionStorage.setItem(appliedKey,raw); }catch{}
+  stripCartParam();
   if(added){
     saveOrder();
     syncOrderUI();
     showToast('Items added from a shared cart link.', {label:'View cart', onClick:openOrder});
   }
   return added;
+}
+function stripCartParam(){
+  try{
+    const url=new URL(location.href);
+    if(url.searchParams.has(CART_PARAM)){
+      url.searchParams.delete(CART_PARAM);
+      window.history.replaceState(null,document.title,url.toString());
+    }
+  }catch{}
 }
 function cartShareUrl(){
   const url=new URL(location.href);
@@ -539,7 +558,8 @@ async function shareCart(){
     await navigator.clipboard.writeText(url);
     showToast('Cart link copied.');
   }catch{
-    showToast('Copy this link: '+url);
+    try{ window.prompt('Copy this cart link',url); }catch{}
+    showToast('Cart link ready to copy.');
   }
 }
 function orderMessage(){
@@ -653,16 +673,21 @@ orderList.addEventListener('click',event=>{
 });
 function openOrder(){
   closeMenu();
-  orderDrawer.showModal();
+  if(typeof orderDrawer.showModal==='function') orderDrawer.showModal();
+  else orderDrawer.setAttribute('open','');
   document.body.classList.add('order-open');
   orderClose.focus();
 }
 orderToggle.addEventListener('click',openOrder);
-orderClose.addEventListener('click',()=>orderDrawer.close());
-orderDrawer.addEventListener('click',event=>{ if(event.target===orderDrawer) orderDrawer.close(); });
+function closeOrder(){
+  if(typeof orderDrawer.close==='function') orderDrawer.close();
+  else { orderDrawer.removeAttribute('open'); document.body.classList.remove('order-open'); }
+}
+orderClose.addEventListener('click',closeOrder);
+orderDrawer.addEventListener('click',event=>{ if(event.target===orderDrawer) closeOrder(); });
 orderDrawer.addEventListener('close',()=>{ if(!orderDrawer.open) document.body.classList.remove('order-open'); });
 orderBrowse.addEventListener('click',()=>{
-  orderDrawer.close();
+  closeOrder();
   const shop=document.getElementById('shop');
   if(shop) shop.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
   else window.location.href='shop.html';
