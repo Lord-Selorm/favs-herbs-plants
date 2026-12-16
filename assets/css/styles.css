@@ -2780,7 +2780,7 @@ body.order-open { overflow: hidden; }
   .help-strip__title { font-size: 1rem; margin-bottom: 1px; }
   .help-strip__text { font-size: 11.5px; max-width: 100%; margin-bottom: 2px; }
   .help-strip__actions { width: 100%; gap: 6px; flex-direction: row; flex-wrap: wrap; }
-  .help-strip__btn { flex: 1 1 120px; min-height: 40px; padding: 0 10px; font-size: 12px; gap: 6px; white-space: nowrap; }
+  .help-strip__btn { flex: 1 1 120px; min-height: 44px; padding: 0 10px; font-size: 12px; gap: 6px; white-space: nowrap; }
   .help-strip__btn svg { width: 16px; height: 16px; }
 }
 
@@ -2851,4 +2851,53 @@ body.order-open { overflow: hidden; }
   .matcher__result-head .btn { align-self: stretch; justify-content: center; }
   .matcher__question { padding: 16px; }
   .shop__active-filters { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+
+/* ---------- Mobile layout polish ---------- */
+@media (max-width: 720px) {
+  .section { padding: 52px 0; }
+  .page-hero { padding: 40px 0 32px; }
+  .cta-section { padding: 44px 0; }
+  .help-band { padding: 36px 0; }
+  .hero { padding: 32px 0 44px; }
+  .product-grid { gap: 16px; }
+  .categories__grid { gap: 14px; }
+  .explore__grid { gap: 14px; }
+  .tips-grid, .safety-grid, .planting-steps, .precaution-grid { gap: 12px; }
+  .care-cards { gap: 8px; }
+  .step, .planting-step, .tip-card { padding: 20px; }
+  .product-card__body { padding: 16px 16px 14px; }
+  .filter { min-height: 42px; }
+  .search { min-height: 44px; }
+  .qty button { width: 34px; height: 34px; }
+  .product-card__ask { width: 42px; height: 42px; }
+  .mobile-bar__item { min-height: 60px; }
+  .section-title { font-size: clamp(1.95rem, 8.5vw, 2.5rem); }
+  .page-hero__title { font-size: clamp(2.1rem, 9.5vw, 2.9rem); }
+  .hero__title { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+  .matcher__question { padding: 16px; }
+  .matcher__options { gap: 8px; }
+  .match-option > span { min-height: 70px; }
+}
+@media (max-width: 480px) {
+  .container { width: calc(100% - 28px); }
+  .section { padding: 44px 0; }
+  .help-strip__inner { gap: 4px 8px; }
+}
+
+/* ---------- Pointing hand prompt ---------- */
+.point-hand {
+  display: inline-block;
+  font-size: 1.05em;
+  line-height: 1;
+  margin-right: 2px;
+  animation: pointHand 1.3s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes pointHand {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .point-hand { animation: none; }
 }
