@@ -486,7 +486,7 @@ function orderTotal(){
 }
 const CART_PARAM='cart';
 function cartToParam(){
-  return Object.entries(order).map(([key,qty])=>`${encodeURIComponent(key)}:${qty}`).join(',');
+  return Object.entries(order).map(([key,qty])=>`${key}:${qty}`).join(',');
 }
 function applyCartFromUrl(){
   const params=new URLSearchParams(location.search);
@@ -496,7 +496,7 @@ function applyCartFromUrl(){
   const clean={};
   raw.split(',').forEach(part=>{
     const [keyRaw,qtyRaw]=part.split(':');
-    const key=decodeURIComponent((keyRaw||'').trim());
+    const key=(keyRaw||'').trim();
     const qty=Math.floor(Number(qtyRaw));
     if(plantsByImage.has(key) && qty>=1){
       clean[key]=Math.min(qty,MAX_QTY);
