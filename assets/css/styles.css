@@ -1784,7 +1784,8 @@ body.order-open { overflow: hidden; }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .toast__action {
   margin-left: 10px;
-  padding: 4px 10px;
+  min-height: 32px;
+  padding: 4px 12px;
   border: 0;
   border-radius: 999px;
   background: var(--terra, #b85c38);
@@ -1794,6 +1795,10 @@ body.order-open { overflow: hidden; }
   font-weight: 700;
   cursor: pointer;
   pointer-events: auto;
+}
+.toast__action:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
 }
 
 /* ---------- Reveal ---------- */

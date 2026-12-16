@@ -56,8 +56,17 @@ function showToast(message, action){
     toast=document.createElement('div');
     toast.id='favsToast';
     toast.className='toast';
-    toast.setAttribute('aria-hidden','true');
+    toast.setAttribute('role','status');
+    toast.setAttribute('aria-live','polite');
+    toast.setAttribute('aria-atomic','true');
     document.body.appendChild(toast);
+    let paused=false;
+    const clearTimer=()=>{ window.clearTimeout(toastTimer); };
+    const startTimer=()=>{ window.clearTimeout(toastTimer); toastTimer=window.setTimeout(()=>{ if(!paused) toast.classList.remove('is-visible'); }, 2800); };
+    toast.addEventListener('mouseenter',()=>{ paused=true; clearTimer(); });
+    toast.addEventListener('mouseleave',()=>{ paused=false; startTimer(); });
+    toast.addEventListener('focusin',()=>{ paused=true; clearTimer(); });
+    toast.addEventListener('focusout',()=>{ paused=false; startTimer(); });
   }
   toast.textContent='';
   const text=document.createElement('span');
