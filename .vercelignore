@@ -2,3 +2,5 @@
 .freebuff/
 .git/
 .gitignore
+.env*
+.vercel/
