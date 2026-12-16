@@ -82,6 +82,57 @@
         <div class="stat" data-reveal style="--reveal-delay:240ms"><strong><span data-count="1">1</span></strong><span>Message to order</span></div>
       </div>
     </section>
+    <section class="section matcher" id="match">
+      <div class="container">
+        <div class="matcher__inner" data-reveal>
+          <div class="matcher__intro">
+            <p class="eyebrow">Plant matcher</p>
+            <h2 class="section-title">Find a plant that <em>fits your space.</em></h2>
+            <p class="section-heading__text">Answer three quick questions and we will shortlist plants from the collection. Change an answer to see a new set.</p>
+            <button class="btn btn--ghost matcher__reset" id="matchReset" type="button">Reset answers</button>
+          </div>
+          <div class="matcher__questions">
+            <fieldset class="matcher__question">
+              <legend><span>01</span> How much light do you have?</legend>
+              <div class="matcher__options">
+                <label class="match-option"><input type="radio" name="matchLight" value="sun" checked><span><strong>Full sun</strong><small>6+ hours of direct sun</small></span></label>
+                <label class="match-option"><input type="radio" name="matchLight" value="bright"><span><strong>Bright / indirect</strong><small>Sunny window or open shade</small></span></label>
+                <label class="match-option"><input type="radio" name="matchLight" value="low"><span><strong>Low light</strong><small>No direct sun</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="matcher__question">
+              <legend><span>02</span> How much care can you give?</legend>
+              <div class="matcher__options">
+                <label class="match-option"><input type="radio" name="matchCare" value="regular" checked><span><strong>Happy to check weekly</strong><small>Regular watering and a little attention</small></span></label>
+                <label class="match-option"><input type="radio" name="matchCare" value="low"><span><strong>Keep it simple</strong><small>Low-water, forgiving plants</small></span></label>
+                <label class="match-option"><input type="radio" name="matchCare" value="any"><span><strong>Show me everything</strong><small>No care preference</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="matcher__question">
+              <legend><span>03</span> Any safety notes to avoid?</legend>
+              <div class="matcher__options matcher__options--two">
+                <label class="match-option"><input type="radio" name="matchSafety" value="any" checked><span><strong>Show all plants</strong><small>I will read the care notes</small></span></label>
+                <label class="match-option"><input type="radio" name="matchSafety" value="safe"><span><strong>No safety notes</strong><small>Hide plants with warnings</small></span></label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="matcher__result" data-reveal style="--reveal-delay:120ms">
+          <div class="matcher__result-head">
+            <div>
+              <p class="eyebrow">Your shortlist</p>
+              <h3 id="matchTitle">Plants for a sunny spot</h3>
+            </div>
+            <a class="btn btn--ghost" id="matchShopLink" href="shop.html">See all matches <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </div>
+          <p class="matcher__count" id="matchCount" aria-live="polite">Showing a few popular matches.</p>
+          <div class="product-grid matcher__grid" id="matchGrid">
+{{MATCH_CARDS}}
+          </div>
+          <p class="matcher__empty" id="matchEmpty" hidden>No plant matches every answer. Try one more option, or <a href="shop.html">browse the full collection</a>.</p>
+        </div>
+      </div>
+    </section>
     <section class="section explore" id="explore">
       <div class="container">
         <div class="section-heading section-heading--split" data-reveal>

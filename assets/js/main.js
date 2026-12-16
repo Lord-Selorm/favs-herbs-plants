@@ -24,13 +24,16 @@ function escapeHtml(value){
   return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
-let state={category:'all',query:'',hideSafety:false};
+let state={category:'all',query:'',hideSafety:false,light:'',care:''};
 const searchInput=document.getElementById('plantSearch');
 const hideSafetyToggle=document.getElementById('hideSafety');
 const searchClear=document.getElementById('searchClear');
 const resultsCount=document.getElementById('resultsCount');
 const productGrid=document.getElementById('productGrid');
 const shopEmpty=document.getElementById('shopEmpty');
+const shopActiveFilters=document.getElementById('shopActiveFilters');
+const shopActiveFilterText=document.getElementById('shopActiveFilterText');
+const clearQuickFilters=document.getElementById('clearQuickFilters');
 const resetFilters=document.getElementById('resetFilters');
 const orderToggle=document.getElementById('orderToggle');
 const orderCount=document.getElementById('orderCount');
@@ -45,6 +48,32 @@ const orderBrowse=document.getElementById('orderBrowse');
 const orderClose=document.getElementById('orderClose');
 const orderLive=document.getElementById('orderLive');
 
+let toastTimer;
+function showToast(message){
+  if(!message || !document.body) return;
+  let toast=document.getElementById('favsToast');
+  if(!toast){
+    toast=document.createElement('div');
+    toast.id='favsToast';
+    toast.className='toast';
+    toast.setAttribute('aria-hidden','true');
+    document.body.appendChild(toast);
+  }
+  toast.textContent=message;
+  toast.classList.remove('is-visible');
+  void toast.offsetWidth;
+  toast.classList.add('is-visible');
+  window.clearTimeout(toastTimer);
+  toastTimer=window.setTimeout(()=>toast.classList.remove('is-visible'),2400);
+}
+function bumpOrderCount(){
+  if(reduceMotion || !orderCount || orderCount.hidden || typeof orderCount.animate!=='function') return;
+  orderCount.animate(
+    [{transform:'scale(1)'},{transform:'scale(1.32)'},{transform:'scale(1)'}],
+    {duration:340,easing:'cubic-bezier(.2,.8,.2,1)'}
+  );
+}
+
 const SHOP_CATEGORIES=['herbs','flowers','fruits','indoor'];
 function syncFilterButtons(category){
   document.querySelectorAll('.filter').forEach(button=>{
@@ -58,6 +87,12 @@ function syncShopUrl(){
   const params=new URLSearchParams(location.search);
   if(state.category==='all') params.delete('category');
   else params.set('category',state.category);
+  if(state.query.trim()) params.set('q',state.query.trim());
+  else params.delete('q');
+  if(state.light) params.set('light',state.light);
+  else params.delete('light');
+  if(state.care) params.set('care',state.care);
+  else params.delete('care');
   if(state.hideSafety) params.set('hideSafety','1');
   else params.delete('hideSafety');
   const query=params.toString();
@@ -71,19 +106,44 @@ function applyShopUrl(){
   const params=new URLSearchParams(location.search);
   const category=params.get('category');
   const hideSafety=String(params.get('hideSafety')||'').toLowerCase();
+  const safe=String(params.get('safe')||'').toLowerCase();
+  const light=params.get('light');
+  const care=params.get('care');
   state.category=SHOP_CATEGORIES.includes(category)?category:'all';
-  state.hideSafety=hideSafety==='1'||hideSafety==='true';
+  state.hideSafety=hideSafety==='1'||hideSafety==='true'||safe==='1'||safe==='true';
+  state.light=LIGHT_LABELS[light]?light:'';
+  state.care=CARE_LABELS[care]?care:'';
+  state.query=params.get('q')||'';
+  if(searchInput) searchInput.value=state.query;
+  updateSearchClear();
   syncFilterButtons(state.category);
   syncSafetySwitch();
   renderProducts();
-  syncShopUrl();
 }
 function normalize(value){
   return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 }
+const LIGHT_LABELS={sun:'Full sun',bright:'Bright / indirect',low:'Low light'};
+const CARE_LABELS={low:'Low-effort care',regular:'Regular care'};
+function matchesLight(p,light){
+  if(!light || light==='any') return true;
+  const value=p.light.toLowerCase();
+  if(light==='sun') return value.includes('full sun');
+  if(light==='bright') return value.includes('bright') || value.includes('indirect');
+  if(light==='low') return value.includes('low') || value.includes('indirect');
+  return true;
+}
+function matchesCare(p,care){
+  if(!care || care==='any') return true;
+  const value=p.water.toLowerCase();
+  if(care==='low') return value.includes('low');
+  if(care==='regular') return value.includes('regular') || value.includes('moderate') || value.includes('moist');
+  return true;
+}
 function isVisible(p){
   if(state.category!=='all' && p.category!==state.category) return false;
   if(state.hideSafety && p.safety) return false;
+  if(!matchesLight(p,state.light) || !matchesCare(p,state.care)) return false;
   const q=normalize(state.query.trim());
   if(!q) return true;
   const haystack=normalize([p.name,p.botanical,p.description,CATEGORY_LABELS[p.category],p.safety||'',p.keywords||''].join(' '));
@@ -126,16 +186,23 @@ function renderProducts(){
   const visible=plants.filter(isVisible);
   productGrid.innerHTML=visible.map((p,i)=>card(p,i)).join('');
   const hasQuery=Boolean(state.query.trim());
+  const quickLabels=[];
+  if(state.light) quickLabels.push(LIGHT_LABELS[state.light]);
+  if(state.care) quickLabels.push(CARE_LABELS[state.care]);
+  if(state.hideSafety) quickLabels.push('No safety notes');
   let summary;
   if(visible.length===0){
     summary=hasQuery?`No plants found for "${state.query.trim()}"`:'No plants match these filters';
-  }else if(state.category==='all' && !hasQuery && !state.hideSafety){
+  }else if(state.category==='all' && !hasQuery && !quickLabels.length){
     summary=`Showing all ${plants.length} plants`;
   }else{
     summary=`Showing ${visible.length} of ${plants.length} plants`;
   }
-  if(state.hideSafety) summary+=' (safety-note plants hidden)';
   resultsCount.textContent=summary;
+  if(shopActiveFilters){
+    shopActiveFilters.hidden=quickLabels.length===0;
+    if(shopActiveFilterText) shopActiveFilterText.textContent=`Match filters: ${quickLabels.join(' · ')}`;
+  }
   shopEmpty.hidden=visible.length!==0;
   updateCardControls();
 }
@@ -145,6 +212,63 @@ function renderFeatured(){
   if(!featuredGrid) return;
   featuredGrid.innerHTML=FEATURED_IMAGES.map((key,i)=>card(plantsByImage.get(key),i)).join('');
   updateCardControls();
+}
+
+const matchGrid=document.getElementById('matchGrid');
+const matchTitle=document.getElementById('matchTitle');
+const matchCount=document.getElementById('matchCount');
+const matchEmpty=document.getElementById('matchEmpty');
+const matchShopLink=document.getElementById('matchShopLink');
+const matchReset=document.getElementById('matchReset');
+function selectedMatch(name){
+  const input=document.querySelector(`input[name="${name}"]:checked`);
+  return input?input.value:'';
+}
+function matchShopUrl(light,care,safe){
+  const params=new URLSearchParams();
+  if(light) params.set('light',light);
+  if(care && care!=='any') params.set('care',care);
+  if(safe) params.set('safe','1');
+  const query=params.toString();
+  return `shop.html${query?`?${query}`:''}`;
+}
+function renderMatches(){
+  if(!matchGrid) return;
+  const light=selectedMatch('matchLight');
+  const care=selectedMatch('matchCare');
+  const safe=selectedMatch('matchSafety')==='safe';
+  const found=plants.filter(p=>matchesLight(p,light) && matchesCare(p,care) && (!safe||!p.safety));
+  const shown=found.slice(0,4);
+  matchGrid.innerHTML=shown.map((p,i)=>card(p,i)).join('');
+  if(matchTitle){
+    matchTitle.textContent=found.length
+      ? `${found.length} ${found.length===1?'plant':'plants'} for ${(LIGHT_LABELS[light]||'your space').toLowerCase()}`
+      : 'No exact matches';
+  }
+  if(matchCount){
+    matchCount.textContent=found.length
+      ? `Showing ${shown.length} of ${found.length} matches. Open a plant for its care guide, or send the whole list in one message.`
+      : 'Try another light or care option to widen your search.';
+  }
+  if(matchEmpty) matchEmpty.hidden=found.length>0;
+  if(matchShopLink) matchShopLink.href=matchShopUrl(light,care,safe);
+  updateCardControls();
+}
+function initMatcher(){
+  if(!matchGrid) return;
+  document.querySelectorAll('input[name="matchLight"], input[name="matchCare"], input[name="matchSafety"]')
+    .forEach(input=>input.addEventListener('change',renderMatches));
+  if(matchReset){
+    matchReset.addEventListener('click',()=>{
+      const defaults={matchLight:'sun',matchCare:'regular',matchSafety:'any'};
+      Object.entries(defaults).forEach(([name,value])=>{
+        const input=document.querySelector(`input[name="${name}"][value="${value}"]`);
+        if(input) input.checked=true;
+      });
+      renderMatches();
+    });
+  }
+  renderMatches();
 }
 
 const PLANTING_STEPS = [
@@ -399,8 +523,11 @@ function setQty(key,qty){
   else order[key]=Math.min(qty,MAX_QTY);
   saveOrder();
   syncOrderUI();
+  bumpOrderCount();
   const newQty=order[key]||0;
-  orderLive.textContent=newQty===0?`${plant.name} removed from your order list.`:`${plant.name}: ${newQty} in your order list.`;
+  const message=newQty===0?`${plant.name} removed from your order list.`:`${plant.name}: ${newQty} in your order list.`;
+  orderLive.textContent=message;
+  showToast(message);
 }
 function stepQty(key,delta){
   setQty(key,(order[key]||0)+delta);
@@ -466,6 +593,7 @@ orderClear.addEventListener('click',()=>{
   saveOrder();
   syncOrderUI();
   orderLive.textContent='Order list cleared.';
+  showToast('Order list cleared.');
   orderBrowse.focus();
 });
 
@@ -499,6 +627,7 @@ if(searchInput){
     state.query=searchInput.value;
     updateSearchClear();
     renderProducts();
+    syncShopUrl();
   });
 }
 if(searchClear){
@@ -525,9 +654,21 @@ if(resetFilters){
     searchInput.value='';
     state.query='';
     state.hideSafety=false;
+    state.light='';
+    state.care='';
     syncSafetySwitch();
     updateSearchClear();
     setCategory('all');
+  });
+}
+if(clearQuickFilters){
+  clearQuickFilters.addEventListener('click',()=>{
+    state.light='';
+    state.care='';
+    state.hideSafety=false;
+    syncSafetySwitch();
+    renderProducts();
+    syncShopUrl();
   });
 }
 
@@ -616,6 +757,7 @@ function initCounters(){
 }
 
 renderFeatured();
+initMatcher();
 renderCareDirectory();
 renderSafetyPlants();
 renderPlantPage();

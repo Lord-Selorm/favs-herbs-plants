@@ -203,6 +203,160 @@
         <div class="stat" data-reveal style="--reveal-delay:240ms"><strong><span data-count="1">1</span></strong><span>Message to order</span></div>
       </div>
     </section>
+    <section class="section matcher" id="match">
+      <div class="container">
+        <div class="matcher__inner" data-reveal>
+          <div class="matcher__intro">
+            <p class="eyebrow">Plant matcher</p>
+            <h2 class="section-title">Find a plant that <em>fits your space.</em></h2>
+            <p class="section-heading__text">Answer three quick questions and we will shortlist plants from the collection. Change an answer to see a new set.</p>
+            <button class="btn btn--ghost matcher__reset" id="matchReset" type="button">Reset answers</button>
+          </div>
+          <div class="matcher__questions">
+            <fieldset class="matcher__question">
+              <legend><span>01</span> How much light do you have?</legend>
+              <div class="matcher__options">
+                <label class="match-option"><input type="radio" name="matchLight" value="sun" checked><span><strong>Full sun</strong><small>6+ hours of direct sun</small></span></label>
+                <label class="match-option"><input type="radio" name="matchLight" value="bright"><span><strong>Bright / indirect</strong><small>Sunny window or open shade</small></span></label>
+                <label class="match-option"><input type="radio" name="matchLight" value="low"><span><strong>Low light</strong><small>No direct sun</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="matcher__question">
+              <legend><span>02</span> How much care can you give?</legend>
+              <div class="matcher__options">
+                <label class="match-option"><input type="radio" name="matchCare" value="regular" checked><span><strong>Happy to check weekly</strong><small>Regular watering and a little attention</small></span></label>
+                <label class="match-option"><input type="radio" name="matchCare" value="low"><span><strong>Keep it simple</strong><small>Low-water, forgiving plants</small></span></label>
+                <label class="match-option"><input type="radio" name="matchCare" value="any"><span><strong>Show me everything</strong><small>No care preference</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="matcher__question">
+              <legend><span>03</span> Any safety notes to avoid?</legend>
+              <div class="matcher__options matcher__options--two">
+                <label class="match-option"><input type="radio" name="matchSafety" value="any" checked><span><strong>Show all plants</strong><small>I will read the care notes</small></span></label>
+                <label class="match-option"><input type="radio" name="matchSafety" value="safe"><span><strong>No safety notes</strong><small>Hide plants with warnings</small></span></label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="matcher__result" data-reveal style="--reveal-delay:120ms">
+          <div class="matcher__result-head">
+            <div>
+              <p class="eyebrow">Your shortlist</p>
+              <h3 id="matchTitle">Plants for a sunny spot</h3>
+            </div>
+            <a class="btn btn--ghost" id="matchShopLink" href="shop.html">See all matches <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </div>
+          <p class="matcher__count" id="matchCount" aria-live="polite">Showing a few popular matches.</p>
+          <div class="product-grid matcher__grid" id="matchGrid">
+    <article class="product-card" style="--delay:0ms">
+      <a class="product-card__media" href="plant-basil.html" aria-label="Open the planting guide for Basil (Akukowesa)">
+        <img src="assets/images/basil.webp" alt="Lush green basil growing in a terracotta pot" width="1184" height="880" loading="lazy" decoding="async">
+        <span class="product-card__badge product-card__badge--herbs">Herbs &amp; Wellness</span>
+        <span class="product-card__care-link">Care guide <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+      </a>
+      <div class="product-card__body">
+        <p class="product-card__botanical">Ocimum basilicum</p>
+        <h3 class="product-card__name"><a href="plant-basil.html">Basil (Akukowesa)</a></h3>
+        <p class="product-card__desc">A fragrant kitchen herb with soft green leaves. Pinch fresh leaves for sauces, teas and everyday cooking.</p>
+        <div class="product-card__care">
+          <span class="care-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>Full sun</span>
+          <span class="care-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Regular water</span>
+        </div>
+        
+        <div class="product-card__actions">
+          <a class="product-card__ask" href="https://wa.me/233531288146?text=Hello%20FAVs%20HERBS%2FPLANTs%2C%20I'm%20interested%20in%20Basil%20(Akukowesa).%20Is%20it%20available%3F" target="_blank" rel="noopener" aria-label="Ask about Basil (Akukowesa) on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg></a>
+          <button class="product-card__add" type="button" data-order-add="basil" aria-label="Add Basil (Akukowesa) to order list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
+          <div class="qty" data-order-qty="basil" hidden>
+            <button type="button" data-order-step="basil" data-step="-1" aria-label="Remove one Basil (Akukowesa)">&minus;</button>
+            <span data-order-value>0</span>
+            <button type="button" data-order-step="basil" data-step="1" aria-label="Add one Basil (Akukowesa)">+</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="product-card" style="--delay:60ms">
+      <a class="product-card__media" href="plant-pigeon-wing.html" aria-label="Open the planting guide for Ancient Pigeon Wing (Blue Tea)">
+        <img src="assets/images/pigeon-wing.webp" alt="Cobalt-blue butterfly pea flowers on a potted ancient pigeon wing plant" width="1184" height="880" loading="lazy" decoding="async">
+        <span class="product-card__badge product-card__badge--flowers">Flowers &amp; Tea</span>
+        <span class="product-card__care-link">Care guide <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+      </a>
+      <div class="product-card__body">
+        <p class="product-card__botanical">Clitoria ternatea</p>
+        <h3 class="product-card__name"><a href="plant-pigeon-wing.html">Ancient Pigeon Wing (Blue Tea)</a></h3>
+        <p class="product-card__desc">Vivid cobalt-blue flowers on a gentle climbing vine. Dry the petals to brew a beautiful blue tea.</p>
+        <div class="product-card__care">
+          <span class="care-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>Full sun</span>
+          <span class="care-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Regular water</span>
+        </div>
+        
+        <div class="product-card__actions">
+          <a class="product-card__ask" href="https://wa.me/233531288146?text=Hello%20FAVs%20HERBS%2FPLANTs%2C%20I'm%20interested%20in%20Ancient%20Pigeon%20Wing%20(Blue%20Tea).%20Is%20it%20available%3F" target="_blank" rel="noopener" aria-label="Ask about Ancient Pigeon Wing (Blue Tea) on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg></a>
+          <button class="product-card__add" type="button" data-order-add="pigeon-wing" aria-label="Add Ancient Pigeon Wing (Blue Tea) to order list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
+          <div class="qty" data-order-qty="pigeon-wing" hidden>
+            <button type="button" data-order-step="pigeon-wing" data-step="-1" aria-label="Remove one Ancient Pigeon Wing (Blue Tea)">&minus;</button>
+            <span data-order-value>0</span>
+            <button type="button" data-order-step="pigeon-wing" data-step="1" aria-label="Add one Ancient Pigeon Wing (Blue Tea)">+</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="product-card" style="--delay:120ms">
+      <a class="product-card__media" href="plant-pomegranate.html" aria-label="Open the planting guide for Pomegranate">
+        <img src="assets/images/pomegranate.webp" alt="Ripe red pomegranates on a leafy branch, one cut open to show ruby seeds" width="1184" height="880" loading="lazy" decoding="async">
+        <span class="product-card__badge product-card__badge--fruits">Fruits &amp; Trees</span>
+        <span class="product-card__care-link">Care guide <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+      </a>
+      <div class="product-card__body">
+        <p class="product-card__botanical">Punica granatum</p>
+        <h3 class="product-card__name"><a href="plant-pomegranate.html">Pomegranate</a></h3>
+        <p class="product-card__desc">A generous fruit tree with glossy leaves and jewel-like ruby seeds. Grow it in a sunny garden or a large pot.</p>
+        <div class="product-card__care">
+          <span class="care-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>Full sun</span>
+          <span class="care-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Moderate water</span>
+        </div>
+        
+        <div class="product-card__actions">
+          <a class="product-card__ask" href="https://wa.me/233531288146?text=Hello%20FAVs%20HERBS%2FPLANTs%2C%20I'm%20interested%20in%20Pomegranate.%20Is%20it%20available%3F" target="_blank" rel="noopener" aria-label="Ask about Pomegranate on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg></a>
+          <button class="product-card__add" type="button" data-order-add="pomegranate" aria-label="Add Pomegranate to order list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
+          <div class="qty" data-order-qty="pomegranate" hidden>
+            <button type="button" data-order-step="pomegranate" data-step="-1" aria-label="Remove one Pomegranate">&minus;</button>
+            <span data-order-value>0</span>
+            <button type="button" data-order-step="pomegranate" data-step="1" aria-label="Add one Pomegranate">+</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="product-card" style="--delay:180ms">
+      <a class="product-card__media" href="plant-snake-plant.html" aria-label="Open the planting guide for Snake Plant">
+        <img src="assets/images/snake-plant.webp" alt="Upright snake plant with striped green and gold leaves in a cream pot" width="1184" height="880" loading="lazy" decoding="async">
+        <span class="product-card__badge product-card__badge--indoor">Indoor &amp; Ornamental</span>
+        <span class="product-card__care-link">Care guide <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+      </a>
+      <div class="product-card__body">
+        <p class="product-card__botanical">Dracaena trifasciata</p>
+        <h3 class="product-card__name"><a href="plant-snake-plant.html">Snake Plant</a></h3>
+        <p class="product-card__desc">Upright sword-like leaves with silver banding and golden edges. Tough, sculptural and happy with very little fuss.</p>
+        <div class="product-card__care">
+          <span class="care-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>Low to bright light</span>
+          <span class="care-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Low water</span>
+        </div>
+        <p class="product-card__safety"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alert"></use></svg><span>Toxic if eaten, and the sap can irritate skin. Keep away from children and pets.</span></p>
+        <div class="product-card__actions">
+          <a class="product-card__ask" href="https://wa.me/233531288146?text=Hello%20FAVs%20HERBS%2FPLANTs%2C%20I'm%20interested%20in%20Snake%20Plant.%20Is%20it%20available%3F" target="_blank" rel="noopener" aria-label="Ask about Snake Plant on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg></a>
+          <button class="product-card__add" type="button" data-order-add="snake-plant" aria-label="Add Snake Plant to order list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
+          <div class="qty" data-order-qty="snake-plant" hidden>
+            <button type="button" data-order-step="snake-plant" data-step="-1" aria-label="Remove one Snake Plant">&minus;</button>
+            <span data-order-value>0</span>
+            <button type="button" data-order-step="snake-plant" data-step="1" aria-label="Add one Snake Plant">+</button>
+          </div>
+        </div>
+      </div>
+    </article>
+          </div>
+          <p class="matcher__empty" id="matchEmpty" hidden>No plant matches every answer. Try one more option, or <a href="shop.html">browse the full collection</a>.</p>
+        </div>
+      </div>
+    </section>
     <section class="section explore" id="explore">
       <div class="container">
         <div class="section-heading section-heading--split" data-reveal>

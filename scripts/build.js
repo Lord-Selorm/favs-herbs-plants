@@ -173,7 +173,8 @@ writePage('index', 'index.html', {
   image: 'assets/images/hero.webp',
   nav: 'home'
 }, {
-  FEATURED_PRODUCTS: featuredImages.map((image, index) => byImage.get(image)).filter(Boolean).map((plant, index) => render.card(plant, index, { ...config, categories: config.categories })).join('\n')
+  FEATURED_PRODUCTS: featuredImages.map(image => byImage.get(image)).filter(Boolean).map((plant, index) => render.card(plant, index, { ...config, categories: config.categories })).join('\n'),
+  MATCH_CARDS: featuredImages.slice(0, 4).map(image => byImage.get(image)).filter(Boolean).map((plant, index) => render.card(plant, index, { ...config, categories: config.categories })).join('\n')
 });
 
 writePage('shop', 'shop.html', {
