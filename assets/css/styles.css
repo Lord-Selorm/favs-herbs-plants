@@ -2068,6 +2068,9 @@ body.order-open { overflow: hidden; }
   .categories__grid { grid-template-columns: 1fr; }
   .category-card { aspect-ratio: 4 / 3; }
   .footer__grid { grid-template-columns: 1fr; }
+  .footer__phone { font-size: 1.5rem; }
+  .footer__brand p { max-width: none; }
+  .footer__contact p { max-width: none; }
   .cta__branch { width: 120px; opacity: .1; }
   .floating-wa { right: 16px; bottom: 16px; }
   .hero__seal { width: 96px; height: 96px; }
