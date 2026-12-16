@@ -185,8 +185,9 @@ function plantDetailContent(plant, plants, config) {
                 <span class="care-chip care-chip--lg">${dropIcon}${escapeHtml(plant.water)}</span>
               </div>
               ${careNote}
-              <div class="plant-actions">
+                            <div class="plant-actions">
                 <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to cart</button>
+                <button class="btn btn--ghost plant-actions__share" type="button" data-plant-share aria-label="Share ${name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg> Share</button>
                 <div class="qty qty--large" data-order-qty="${plant.image}" hidden>
                   <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
                   <span data-order-value>0</span>
