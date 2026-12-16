@@ -492,24 +492,26 @@ function applyCartFromUrl(){
   const params=new URLSearchParams(location.search);
   const raw=params.get(CART_PARAM);
   if(!raw) return false;
-  let changed=false;
-  const clean={};
+  let added=false;
   raw.split(',').forEach(part=>{
     const [keyRaw,qtyRaw]=part.split(':');
     const key=(keyRaw||'').trim();
     const qty=Math.floor(Number(qtyRaw));
     if(plantsByImage.has(key) && qty>=1){
-      clean[key]=Math.min(qty,MAX_QTY);
-      changed=true;
+      const current=order[key]||0;
+      const next=Math.min(current+qty,MAX_QTY);
+      if(next>current){
+        order[key]=next;
+        added=true;
+      }
     }
   });
-  if(changed){
-    order=clean;
+  if(added){
     saveOrder();
     syncOrderUI();
-    showToast('Cart loaded from shared link.', {label:'View cart', onClick:openOrder});
+    showToast('Items added from a shared cart link.', {label:'View cart', onClick:openOrder});
   }
-  return changed;
+  return added;
 }
 function cartShareUrl(){
   const url=new URL(location.href);
