@@ -421,7 +421,7 @@ function renderPlantPage(){
             </div>
             ${careNote}
             <div class="plant-actions">
-              <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M1 3h4l2.4 12.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Add to cart</button>
+              <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to cart</button>
               <div class="qty qty--large" data-order-qty="${plant.image}" hidden>
                 <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
                 <span data-order-value>0</span>
@@ -558,8 +558,9 @@ async function shareCart(){
     await navigator.clipboard.writeText(url);
     showToast('Cart link copied.');
   }catch{
-    try{ window.prompt('Copy this cart link',url); }catch{}
-    showToast('Cart link ready to copy.');
+    try{ window.prompt('Copy this cart link',url); }catch{
+      showToast('Copy this link: '+url);
+    }
   }
 }
 function orderMessage(){

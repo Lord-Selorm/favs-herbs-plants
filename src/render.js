@@ -178,7 +178,7 @@ function plantDetailContent(plant, plants, config) {
               </div>
               ${careNote}
               <div class="plant-actions">
-                <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bag"></use></svg> Add to cart</button>
+                <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to cart</button>
                 <div class="qty qty--large" data-order-qty="${plant.image}" hidden>
                   <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
                   <span data-order-value>0</span>
