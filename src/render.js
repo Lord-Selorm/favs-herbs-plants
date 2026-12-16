@@ -73,7 +73,7 @@ function card(plant, index, config) {
         ${plant.safety ? `<p class="product-card__safety"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alert"></use></svg><span>${escapeHtml(plant.safety)}</span></p>` : ''}
         <div class="product-card__actions">
           <a class="product-card__ask" href="${waLink(plant.name, config.phoneIntl)}" target="_blank" rel="noopener" aria-label="Ask about ${name} on WhatsApp">${waIcon}</a>
-          <button class="product-card__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to order list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
+          <button class="product-card__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
           <div class="qty" data-order-qty="${plant.image}" hidden>
             <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
             <span data-order-value>0</span>
@@ -178,7 +178,7 @@ function plantDetailContent(plant, plants, config) {
               </div>
               ${careNote}
               <div class="plant-actions">
-                <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to order list"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bag"></use></svg> Add to order list</button>
+                <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bag"></use></svg> Add to cart</button>
                 <div class="qty qty--large" data-order-qty="${plant.image}" hidden>
                   <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
                   <span data-order-value>0</span>

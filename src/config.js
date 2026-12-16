@@ -47,7 +47,7 @@ module.exports = {
     },
     {
       question: 'How do I order?',
-      answer: 'Add plants to your order list on the shop page, then send the list on WhatsApp. You can also message us about one plant or call 0247 394 924 or 050 556 6600. We confirm price, pot size and pickup or delivery.'
+      answer: 'Add plants to your cart on the shop page, then send the list on WhatsApp. You can also message us about one plant or call 0247 394 924 or 050 556 6600. We confirm price, pot size and pickup or delivery.'
     },
     {
       question: 'My plant looks stressed after delivery. What should I do?',

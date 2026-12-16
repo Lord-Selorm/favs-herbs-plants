@@ -49,7 +49,7 @@ const orderClose=document.getElementById('orderClose');
 const orderLive=document.getElementById('orderLive');
 
 let toastTimer;
-function showToast(message){
+function showToast(message, action){
   if(!message || !document.body) return;
   let toast=document.getElementById('favsToast');
   if(!toast){
@@ -59,12 +59,23 @@ function showToast(message){
     toast.setAttribute('aria-hidden','true');
     document.body.appendChild(toast);
   }
-  toast.textContent=message;
+  toast.textContent='';
+  const text=document.createElement('span');
+  text.textContent=message;
+  toast.appendChild(text);
+  if(action && typeof action.onClick==='function'){
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='toast__action';
+    btn.textContent=action.label||'View cart';
+    btn.addEventListener('click',()=>{ action.onClick(); toast.classList.remove('is-visible'); });
+    toast.appendChild(btn);
+  }
   toast.classList.remove('is-visible');
   void toast.offsetWidth;
   toast.classList.add('is-visible');
   window.clearTimeout(toastTimer);
-  toastTimer=window.setTimeout(()=>toast.classList.remove('is-visible'),2400);
+  toastTimer=window.setTimeout(()=>toast.classList.remove('is-visible'),2800);
 }
 function bumpOrderCount(){
   if(reduceMotion || !orderCount || orderCount.hidden || typeof orderCount.animate!=='function') return;
@@ -172,7 +183,7 @@ function card(p,index){
       ${p.safety?`<p class="product-card__safety"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alert"></use></svg><span>${escapeHtml(p.safety)}</span></p>`:''}
       <div class="product-card__actions">
         <a class="product-card__ask" href="${waLink(p.name)}" target="_blank" rel="noopener" aria-label="Ask about ${escapeHtml(p.name)} on WhatsApp">${waIcon}</a>
-        <button class="product-card__add" type="button" data-order-add="${p.image}" aria-label="Add ${escapeHtml(p.name)} to order list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
+        <button class="product-card__add" type="button" data-order-add="${p.image}" aria-label="Add ${escapeHtml(p.name)} to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
         <div class="qty" data-order-qty="${p.image}" hidden>
           <button type="button" data-order-step="${p.image}" data-step="-1" aria-label="Remove one ${escapeHtml(p.name)}">&minus;</button>
           <span data-order-value>0</span>
@@ -400,7 +411,7 @@ function renderPlantPage(){
             </div>
             ${careNote}
             <div class="plant-actions">
-              <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to order list"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bag"></use></svg> Add to order list</button>
+              <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bag"></use></svg> Add to cart</button>
               <div class="qty qty--large" data-order-qty="${plant.image}" hidden>
                 <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
                 <span data-order-value>0</span>
@@ -442,7 +453,7 @@ function renderPlantPage(){
   updateCardControls();
 }
 
-/* ---------- Order list ---------- */
+/* ---------- Cart ---------- */
 function loadOrder(){
   try{
     const saved=JSON.parse(localStorage.getItem(ORDER_KEY)||'{}');
@@ -477,7 +488,7 @@ function updateCardControls(){
     const plant=plantsByImage.get(control.dataset.orderQty);
     control.hidden=qty===0;
     control.querySelector('[data-order-value]').textContent=String(qty);
-    control.querySelector('[data-step="-1"]').setAttribute('aria-label',qty===1?`Remove ${plant.name} from order list`:`Remove one ${plant.name}`);
+    control.querySelector('[data-step="-1"]').setAttribute('aria-label',qty===1?`Remove ${plant.name} from cart`:`Remove one ${plant.name}`);
   });
 }
 function orderItem(key,qty){
@@ -489,11 +500,11 @@ function orderItem(key,qty){
           <p class="order-item__name">${name}</p>
           <div class="order-item__controls">
             <div class="qty">
-              <button type="button" data-order-step="${key}" data-step="-1" aria-label="${qty===1?`Remove ${name} from order list`:`Remove one ${name}`}">&minus;</button>
+              <button type="button" data-order-step="${key}" data-step="-1" aria-label="${qty===1?`Remove ${name} from cart`:`Remove one ${name}`}">&minus;</button>
               <span>${qty}</span>
               <button type="button" data-order-step="${key}" data-step="1" aria-label="Add one ${name}">+</button>
             </div>
-            <button class="order-item__remove" type="button" data-order-remove="${key}" aria-label="Remove ${name} from order list"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-trash"></use></svg></button>
+            <button class="order-item__remove" type="button" data-order-remove="${key}" aria-label="Remove ${name} from cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-trash"></use></svg></button>
           </div>
         </div>
       </li>`;
@@ -512,7 +523,7 @@ function syncOrderUI(){
   const total=orderTotal();
   orderCount.textContent=String(total);
   orderCount.hidden=total===0;
-  orderToggle.setAttribute('aria-label',total===0?'Open order list':`Open order list, ${total} ${total===1?'plant':'plants'}`);
+  orderToggle.setAttribute('aria-label',total===0?'Open cart':`Open cart, ${total} ${total===1?'plant':'plants'}`);
   updateCardControls();
   renderOrderDrawer();
 }
@@ -525,9 +536,9 @@ function setQty(key,qty){
   syncOrderUI();
   bumpOrderCount();
   const newQty=order[key]||0;
-  const message=newQty===0?`${plant.name} removed from your order list.`:`${plant.name}: ${newQty} in your order list.`;
+  const message=newQty===0?`${plant.name} removed from your cart.`:`${plant.name}: ${newQty} in your cart.`;
   orderLive.textContent=message;
-  showToast(message);
+  showToast(message, {label:'View cart', onClick:openOrder});
 }
 function stepQty(key,delta){
   setQty(key,(order[key]||0)+delta);
@@ -592,8 +603,8 @@ orderClear.addEventListener('click',()=>{
   order={};
   saveOrder();
   syncOrderUI();
-  orderLive.textContent='Order list cleared.';
-  showToast('Order list cleared.');
+  orderLive.textContent='Cart cleared.';
+  showToast('Cart cleared.');
   orderBrowse.focus();
 });
 

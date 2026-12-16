@@ -1782,6 +1782,19 @@ body.order-open { overflow: hidden; }
   transition: opacity .25s, transform .25s cubic-bezier(.22, .7, .25, 1);
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.toast__action {
+  margin-left: 10px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--terra, #b85c38);
+  color: var(--cream);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+}
 
 /* ---------- Reveal ---------- */
 .js [data-reveal] {
