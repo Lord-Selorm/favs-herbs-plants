@@ -13,6 +13,7 @@ const CATEGORY_LABELS = {
 const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
 const dropIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>';
 const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>';
+const FEATURED_IMAGES = ['basil','pigeon-wing','pomegranate','snake-plant','sunflower','oleander','hibiscus','lavender'];
 
 const plants = [
   {
@@ -358,6 +359,52 @@ const plants = [
     light: 'Full sun',
     water: 'Regular water',
     keywords: 'noni morinda citrifolia indian mulberry fruit tree medicinal'
+  },
+  {
+    name: 'Sunflower',
+    botanical: 'Helianthus annuus',
+    category: 'flowers',
+    image: 'sunflower',
+    alt: 'Bright yellow sunflower with a dark brown centre growing in a terracotta pot',
+    description: 'A tall, cheerful flower with a large golden head that turns to follow the sun. Grow it in a sunny garden bed or a big pot and enjoy its bright blooms.',
+    light: 'Full sun',
+    water: 'Regular water',
+    keywords: 'sunflower helianthus annuus yellow flower seeds'
+  },
+  {
+    name: 'Yellow Oleander',
+    botanical: 'Cascabela thevetia',
+    category: 'flowers',
+    image: 'yellow-oleander',
+    alt: 'Yellow oleander shrub in a terracotta pot with narrow green leaves and bright yellow funnel-shaped flowers',
+    description: 'A tough tropical shrub with long, narrow glossy leaves and bright funnel-shaped yellow flowers. It loves the sun and needs little care, but every part of the plant is toxic.',
+    light: 'Full sun',
+    water: 'Low to moderate water',
+    safety: 'All parts are toxic if eaten. Keep away from children and pets.',
+    keywords: 'yellow oleander cascabela thevetia thevetia peruviana toxic yellow flowers'
+  },
+  {
+    name: 'Bellyache Bush',
+    botanical: 'Jatropha gossypiifolia',
+    category: 'flowers',
+    image: 'bellyache-bush',
+    alt: 'Bellyache bush with bronze-purple lobed leaves, small red flowers and round green seed pods',
+    description: 'A striking tropical shrub with dark bronze-purple leaves, small red flowers and round green seed pods. It grows fast in hot, sunny spots and adds rich colour to a garden.',
+    light: 'Full sun',
+    water: 'Low to moderate water',
+    safety: 'Toxic if eaten, and the sap can irritate skin. Keep away from children and pets.',
+    keywords: 'bellyache bush jatropha gossypiifolia cotton leaf physic nut toxic red flowers'
+  },
+  {
+    name: 'Candle Bush',
+    botanical: 'Senna alata',
+    category: 'herbs',
+    image: 'candle-bush',
+    alt: 'Candle bush with tall yellow flower spikes and large pinnate green leaves',
+    description: 'A fast-growing shrub with large, neat leaflets and tall yellow flower spikes that look like candles. Also called ringworm bush, it is well known in traditional medicine.',
+    light: 'Full sun',
+    water: 'Regular water',
+    keywords: 'candle bush senna alata ringworm bush candelabra yellow flowers medicinal'
   }
 ];
 
@@ -402,14 +449,16 @@ function waLink(name){
 }
 function card(p,index){
   const badge=CATEGORY_LABELS[p.category];
+  const detail=`plant.html?plant=${p.image}`;
   return `    <article class="product-card" style="--delay:${(index%4)*60}ms">
-    <div class="product-card__media">
+    <a class="product-card__media" href="${detail}" aria-label="Open the planting guide for ${escapeHtml(p.name)}">
       <img src="assets/images/${p.image}.webp" alt="${escapeHtml(p.alt)}" width="1184" height="880" loading="lazy" decoding="async">
       <span class="product-card__badge product-card__badge--${p.category}">${escapeHtml(badge)}</span>
-    </div>
+      <span class="product-card__care-link">Care guide <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+    </a>
     <div class="product-card__body">
       <p class="product-card__botanical">${escapeHtml(p.botanical)}</p>
-      <h3 class="product-card__name">${escapeHtml(p.name)}</h3>
+      <h3 class="product-card__name"><a href="${detail}">${escapeHtml(p.name)}</a></h3>
       <p class="product-card__desc">${escapeHtml(p.description)}</p>
       <div class="product-card__care">
         <span class="care-chip">${sunIcon}${escapeHtml(p.light)}</span>
@@ -435,6 +484,184 @@ function renderProducts(){
     ? `No plants found for "${state.query.trim()}"`
     : (state.category==='all' && !state.query.trim() ? `Showing all ${plants.length} plants` : `Showing ${visible.length} of ${plants.length} plants`);
   shopEmpty.hidden=visible.length!==0;
+  updateCardControls();
+}
+
+const featuredGrid=document.getElementById('featuredGrid');
+function renderFeatured(){
+  if(!featuredGrid) return;
+  featuredGrid.innerHTML=FEATURED_IMAGES.map((key,i)=>card(plantsByImage.get(key),i)).join('');
+  updateCardControls();
+}
+
+const PLANTING_STEPS = [
+  {
+    icon: 'sun',
+    title: 'Choose the right spot',
+    text: p => `This plant likes ${p.light.toLowerCase()}. Pick a spot with enough room for it to grow.`,
+    tip: 'Check the light at different times of the day before you plant.'
+  },
+  {
+    icon: 'pot',
+    title: 'Use a pot with drainage holes',
+    text: () => 'Choose a clean pot with holes at the bottom, about 3 to 5 cm wider than the roots.',
+    tip: 'Cover each hole with a stone or mesh so soil does not wash out.'
+  },
+  {
+    icon: 'leaf',
+    title: 'Prepare loose, healthy soil',
+    text: () => 'Mix loose garden soil with compost and a little sand or rice husks so extra water can drain.',
+    tip: 'Do not use heavy clay soil in pots. It holds too much water.'
+  },
+  {
+    icon: 'drop',
+    title: 'Plant gently',
+    text: () => 'Place the plant at the same depth it was growing before. Fill gaps with soil and press lightly around the roots.',
+    tip: 'Never bury the stem deeper than it was in its old pot.'
+  },
+  {
+    icon: 'shield',
+    title: 'Water and settle it in',
+    text: p => `${p.water}. Water well after planting, then keep the plant in a calm, shaded spot for 2 to 3 days.`,
+    tip: 'Wait 2 to 4 weeks before adding fertiliser so the roots can settle.'
+  }
+];
+
+function plantingStepsHtml(p){
+  return PLANTING_STEPS.map((step,i)=>`      <li class="planting-step" data-reveal style="--reveal-delay:${i*80}ms">
+        <span class="planting-step__num" aria-hidden="true">0${i+1}</span>
+        <div class="planting-step__body">
+          <span class="planting-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-${step.icon}"></use></svg></span>
+          <h3>${step.title}</h3>
+          <p>${step.text(p)}</p>
+          <p class="planting-step__tip"><strong>Tip:</strong> ${step.tip}</p>
+        </div>
+      </li>`).join('');
+}
+
+function renderCareDirectory(){
+  const directory=document.getElementById('careDirectory');
+  if(!directory) return;
+  directory.innerHTML=['herbs','flowers','fruits','indoor'].map(cat=>{
+    const list=plants.filter(p=>p.category===cat);
+    return `<div class="care-group" data-reveal>
+      <div class="care-group__head"><h3>${CATEGORY_LABELS[cat]}</h3><span>${list.length} plants</span></div>
+      <div class="care-cards">
+        ${list.map(p=>`<a class="care-card" href="plant.html?plant=${p.image}">
+          <img src="assets/images/${p.image}.webp" alt="" width="48" height="48" loading="lazy" decoding="async">
+          <span class="care-card__info"><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(p.light)} &middot; ${escapeHtml(p.water)}</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+        </a>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderSafetyPlants(){
+  const host=document.getElementById('safetyPlants');
+  if(!host) return;
+  const list=plants.filter(p=>p.safety);
+  host.innerHTML=list.map(p=>`<article class="safety-card">
+    <a class="safety-card__media" href="plant.html?plant=${p.image}" aria-label="Open the care guide for ${escapeHtml(p.name)}">
+      <img src="assets/images/${p.image}.webp" alt="${escapeHtml(p.alt)}" width="1184" height="880" loading="lazy" decoding="async">
+    </a>
+    <div class="safety-card__body">
+      <p class="safety-card__botanical">${escapeHtml(p.botanical)}</p>
+      <h3><a href="plant.html?plant=${p.image}">${escapeHtml(p.name)}</a></h3>
+      <p class="safety-card__note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alert"></use></svg><span>${escapeHtml(p.safety)}</span></p>
+      <a class="text-link" href="plant.html?plant=${p.image}">Read care guide <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+    </div>
+  </article>`).join('');
+}
+
+const plantPage=document.getElementById('plantPage');
+function renderPlantPage(){
+  if(!plantPage) return;
+  const slug=new URLSearchParams(location.search).get('plant');
+  const plant=slug?plantsByImage.get(slug):null;
+  if(!plant){
+    document.title='Plant not found | FAVs HERBS/PLANTs';
+    plantPage.innerHTML=`<section class="section plant-missing"><div class="container">
+      <p class="eyebrow">Not found</p>
+      <h1 class="section-title">We could not find that <em>plant.</em></h1>
+      <p class="section-heading__text">The link may be incomplete or the plant may have moved. Browse the full collection to find it.</p>
+      <a class="btn btn--primary" href="shop.html">Browse all plants <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+    </div></section>`;
+    return;
+  }
+  const name=escapeHtml(plant.name);
+  const label=CATEGORY_LABELS[plant.category];
+  document.title=`${plant.name} | Planting & Care | FAVs HERBS/PLANTs`;
+  const meta=document.querySelector('meta[name="description"]');
+  if(meta) meta.content=`How to plant and care for ${plant.name} (${plant.botanical}). See light, water, planting steps and safety notes from FAVs HERBS/PLANTs.`;
+  const related=plants.filter(p=>p.category===plant.category && p.image!==plant.image).slice(0,4);
+  const careNote=plant.safety
+    ? `<div class="plant-safety"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alert"></use></svg><div><strong>Safety note</strong><p>${escapeHtml(plant.safety)}</p></div></div>`
+    : `<p class="plant-handling"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shield"></use></svg><span>Wash your hands after handling soil or broken leaves. Keep new plants out of reach of young children and pets.</span></p>`;
+  const precaution=plant.safety
+    ? `${escapeHtml(plant.safety)} Wear gloves when handling and wash your hands after gardening.`
+    : 'Wash your hands after handling soil or broken leaves. Keep the plant out of reach of young children and pets.';
+  plantPage.innerHTML=`
+    <section class="section plant-detail__main">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><a href="shop.html">Shop</a><span aria-hidden="true">/</span><span aria-current="page">${name}</span>
+        </nav>
+        <div class="plant-detail__grid">
+          <div class="plant-detail__media" data-reveal>
+            <img src="assets/images/${plant.image}.webp" alt="${escapeHtml(plant.alt)}" width="1184" height="880" decoding="async">
+            <span class="product-card__badge product-card__badge--${plant.category}">${escapeHtml(label)}</span>
+          </div>
+          <div class="plant-detail__copy" data-reveal style="--reveal-delay:120ms">
+            <p class="eyebrow">${escapeHtml(label)}</p>
+            <h1 class="plant-detail__title">${name}</h1>
+            <p class="plant-detail__botanical">${escapeHtml(plant.botanical)}</p>
+            <p class="plant-detail__desc">${escapeHtml(plant.description)}</p>
+            <div class="plant-detail__care">
+              <span class="care-chip care-chip--lg">${sunIcon}${escapeHtml(plant.light)}</span>
+              <span class="care-chip care-chip--lg">${dropIcon}${escapeHtml(plant.water)}</span>
+            </div>
+            ${careNote}
+            <div class="plant-actions">
+              <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to order list"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bag"></use></svg> Add to order list</button>
+              <div class="qty qty--large" data-order-qty="${plant.image}" hidden>
+                <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
+                <span data-order-value>0</span>
+                <button type="button" data-order-step="${plant.image}" data-step="1" aria-label="Add one ${name}">+</button>
+              </div>
+              <a class="btn btn--ghost plant-actions__ask" href="${waLink(plant.name)}" target="_blank" rel="noopener">${waIcon} Ask on WhatsApp</a>
+            </div>
+            <p class="plant-detail__note">We confirm prices, pot sizes and pickup or delivery on WhatsApp. <a href="care.html#safety">Read plant safety tips</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section plant-how" id="how-to-plant">
+      <div class="container">
+        <div class="section-heading section-heading--center" data-reveal>
+          <p class="eyebrow">Planting guide</p>
+          <h2 class="section-title">How to plant your <em>${name}.</em></h2>
+          <p class="section-heading__text">Follow these five simple steps when you get your plant home.</p>
+        </div>
+        <ol class="planting-steps" role="list">${plantingStepsHtml(plant)}</ol>
+        <p class="plant-precaution" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alert"></use></svg><span><strong>Precaution:</strong> ${precaution}</span></p>
+      </div>
+    </section>
+    <section class="section plant-related">
+      <div class="container">
+        <div class="section-heading section-heading--split" data-reveal>
+          <div>
+            <p class="eyebrow">Keep exploring</p>
+            <h2 class="section-title">More from <em>${escapeHtml(label)}.</em></h2>
+          </div>
+          <div class="section-heading__aside">
+            <p class="section-heading__text">Open another plant to see its light, water and planting guide.</p>
+            <a class="btn btn--ghost" href="shop.html">Back to the shop <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </div>
+        </div>
+        <div class="product-grid" id="relatedGrid">${related.map((p,i)=>card(p,i)).join('')}</div>
+      </div>
+    </section>`;
   updateCardControls();
 }
 
@@ -526,27 +753,26 @@ function stepQty(key,delta){
   setQty(key,(order[key]||0)+delta);
 }
 let order=loadOrder();
-if(productGrid){
-  productGrid.addEventListener('click',event=>{
-    const add=event.target.closest('[data-order-add]');
-    if(add){
-      const key=add.dataset.orderAdd;
-      setQty(key,1);
-      const control=productGrid.querySelector(`[data-order-qty="${key}"]`);
-      if(control) control.querySelector('[data-step="1"]').focus();
-      return;
+document.addEventListener('click',event=>{
+  if(orderDrawer.contains(event.target)) return;
+  const add=event.target.closest('[data-order-add]');
+  if(add){
+    const key=add.dataset.orderAdd;
+    setQty(key,1);
+    const control=document.querySelector(`[data-order-qty="${key}"]`);
+    if(control) control.querySelector('[data-step="1"]').focus();
+    return;
+  }
+  const step=event.target.closest('[data-order-step]');
+  if(step){
+    const key=step.dataset.orderStep;
+    stepQty(key,Number(step.dataset.step));
+    if(!order[key]){
+      const addButton=document.querySelector(`[data-order-add="${key}"]`);
+      if(addButton) addButton.focus();
     }
-    const step=event.target.closest('[data-order-step]');
-    if(step){
-      const key=step.dataset.orderStep;
-      stepQty(key,Number(step.dataset.step));
-      if(!order[key]){
-        const addButton=productGrid.querySelector(`[data-order-add="${key}"]`);
-        if(addButton) addButton.focus();
-      }
-    }
-  });
-}
+  }
+});
 orderList.addEventListener('click',event=>{
   const remove=event.target.closest('[data-order-remove]');
   if(remove){
@@ -578,7 +804,9 @@ orderDrawer.addEventListener('click',event=>{ if(event.target===orderDrawer) ord
 orderDrawer.addEventListener('close',()=>{ if(!orderDrawer.open) document.body.classList.remove('order-open'); });
 orderBrowse.addEventListener('click',()=>{
   orderDrawer.close();
-  document.getElementById('shop').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+  const shop=document.getElementById('shop');
+  if(shop) shop.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+  else window.location.href='shop.html';
 });
 orderClear.addEventListener('click',()=>{
   order={};
@@ -621,6 +849,13 @@ if(searchClear){
 document.querySelectorAll('.filter').forEach(button=>{
   button.addEventListener('click',()=>setCategory(button.dataset.filter));
 });
+document.querySelectorAll('[data-category-link]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(!productGrid) return;
+    event.preventDefault();
+    setCategory(link.dataset.categoryLink,true);
+  });
+});
 if(resetFilters){
   resetFilters.addEventListener('click',()=>{
     searchInput.value='';
@@ -629,12 +864,7 @@ if(resetFilters){
     setCategory('all');
   });
 }
-document.querySelectorAll('[data-category-link]').forEach(link=>{
-  link.addEventListener('click',event=>{
-    event.preventDefault();
-    setCategory(link.dataset.categoryLink,true);
-  });
-});
+
 document.querySelectorAll('[data-wa-general]').forEach(link=>{
   link.href=`https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(GENERAL_MESSAGE)}`;
 });
@@ -642,6 +872,7 @@ const year=document.getElementById('year');
 if(year) year.textContent=String(new Date().getFullYear());
 
 const header=document.getElementById('siteHeader');
+const scrollProgress=document.getElementById('scrollProgress');
 const toggle=document.querySelector('.nav-toggle');
 const nav=document.getElementById('primaryNav');
 function closeMenu(){
@@ -664,23 +895,76 @@ document.addEventListener('keydown',event=>{
   }
 });
 window.addEventListener('resize',()=>{if(window.innerWidth>980) closeMenu();},{passive:true});
-window.addEventListener('scroll',()=>{header.classList.toggle('is-scrolled',window.scrollY>8);},{passive:true});
-header.classList.toggle('is-scrolled',window.scrollY>8);
+function onScroll(){
+  header.classList.toggle('is-scrolled',window.scrollY>8);
+  if(!scrollProgress) return;
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const pct=max>0?Math.min(100,(window.scrollY/max)*100):0;
+  scrollProgress.style.width=`${pct}%`;
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
 
-document.documentElement.classList.add('js');
-if(!reduceMotion && 'IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('[data-reveal]').forEach(element=>observer.observe(element));
-}else{
-  document.querySelectorAll('[data-reveal]').forEach(element=>element.classList.add('is-visible'));
+function initReveal(){
+  document.documentElement.classList.add('js');
+  if(!reduceMotion && 'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('[data-reveal]').forEach(element=>observer.observe(element));
+  }else{
+    document.querySelectorAll('[data-reveal]').forEach(element=>element.classList.add('is-visible'));
+  }
 }
 
-renderProducts();
+function initCounters(){
+  const counters=document.querySelectorAll('[data-count]');
+  if(!counters.length) return;
+  if(reduceMotion || !('IntersectionObserver' in window)){
+    counters.forEach(element=>{element.textContent=element.dataset.count;});
+    return;
+  }
+  const counterObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      const element=entry.target;
+      counterObserver.unobserve(element);
+      const target=Number(element.dataset.count);
+      const start=performance.now();
+      const duration=900;
+      function tick(now){
+        const progress=Math.min(1,(now-start)/duration);
+        const eased=1-Math.pow(1-progress,3);
+        element.textContent=String(Math.round(target*eased));
+        if(progress<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  },{threshold:.5});
+  counters.forEach(element=>counterObserver.observe(element));
+}
+
+renderFeatured();
+renderCareDirectory();
+renderSafetyPlants();
+renderPlantPage();
+if(productGrid){
+  const initialCategory=new URLSearchParams(location.search).get('category');
+  if(['herbs','flowers','fruits','indoor'].includes(initialCategory)){
+    state.category=initialCategory;
+    document.querySelectorAll('.filter').forEach(button=>{
+      const active=button.dataset.filter===initialCategory;
+      button.classList.toggle('is-active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+  }
+  renderProducts();
+}
 syncOrderUI();
+initReveal();
+initCounters();
