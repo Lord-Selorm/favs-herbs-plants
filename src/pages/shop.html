@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop All Plants | FAVs HERBS/PLANTs</title>
+  <meta name="description" content="Browse all 36 herbs, flowers, fruit trees and indoor plants from FAVs HERBS/PLANTs. Filter by group, search by local name, add to your order list and send one WhatsApp message.">
+  {{HEAD_EXTRA}}
+  <meta name="theme-color" content="#173D2B">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+{{> sprite}}
+{{> announcement}}
+{{> help-strip}}
+{{> header}}
+  <main id="main">
+    <section class="page-hero page-hero--shop">
+      <svg class="floating-leaf floating-leaf--1" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-leaf"></use></svg>
+      <svg class="floating-leaf floating-leaf--2" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-leaf"></use></svg>
+      <div class="container page-hero__grid">
+        <div data-reveal>
+          <p class="eyebrow">The full collection</p>
+          <h1 class="page-hero__title">Find your next <em>green.</em></h1>
+          <p class="page-hero__lead">36 plants, each chosen for healthy growth and good looks. Open any plant to read its own planting guide, or add it to your order list and send one WhatsApp message.</p>
+          <div class="page-hero__tags">
+            <span class="page-hero__tag">36 plants</span>
+            <span class="page-hero__tag">4 plant groups</span>
+            <span class="page-hero__tag">WhatsApp ordering</span>
+            <span class="page-hero__tag">Planting guides</span>
+          </div>
+        </div>
+        <aside class="page-hero__aside" data-reveal style="--reveal-delay:120ms">
+          <span class="page-hero__aside-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-leaf"></use></svg></span>
+          <h2>New to planting?</h2>
+          <p>Learn how to pick a pot, prepare soil and water your plant the right way.</p>
+          <a class="text-link" href="care.html#planting">Read the 5-step guide <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+        </aside>
+      </div>
+    </section>
+    <section class="section shop" id="shop">
+      <div class="container">
+        <div class="section-heading section-heading--split" data-reveal>
+          <div>
+            <p class="eyebrow">Browse the collection</p>
+            <h2 class="section-title">Pick your next <em>plant.</em></h2>
+          </div>
+          <p class="section-heading__text">Use the filters or search for a local name. Tap a plant photo or name to see its care guide, or add it to your order list.</p>
+        </div>
+        <div class="shop__toolbar" data-reveal>
+          <div class="filters" role="group" aria-label="Filter plants by category">
+{{FILTER_BUTTONS}}
+          </div>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="sr-only" for="plantSearch">Search plants</label>
+            <input id="plantSearch" type="search" placeholder="Search by name or local name..." autocomplete="off" spellcheck="false">
+            <button class="search__clear" id="searchClear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+        </div>
+        <div class="shop__options" data-reveal>
+          <p class="shop__count" id="resultsCount" aria-live="polite">{{RESULTS_COUNT}}</p>
+          <label class="safety-switch" for="hideSafety">
+            <input type="checkbox" id="hideSafety">
+            <span class="safety-switch__track" aria-hidden="true"><span class="safety-switch__thumb"></span></span>
+            <span class="safety-switch__text">Hide plants with safety notes</span>
+          </label>
+        </div>
+        <div class="product-grid" id="productGrid">
+{{PRODUCT_CARDS}}
+        </div>
+        <div class="empty-state" id="shopEmpty" hidden>
+          <span class="empty-state__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6"/></svg></span>
+          <h3>No plants found</h3>
+          <p>Try a different name, or browse the full collection.</p>
+          <button class="btn btn--primary" id="resetFilters" type="button">Show all plants</button>
+        </div>
+      </div>
+    </section>
+    <section class="help-band">
+      <div class="container">
+        <div class="help-band__inner" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow--light">Need a hand?</p>
+            <h2>Not sure which plant fits <em>your space?</em></h2>
+            <p>Tell us about your light, space and the care you can give. We will help you choose.</p>
+          </div>
+          <a class="btn btn--light" data-wa-general href="https://wa.me/233531288146?text=Hello%20FAVs%20HERBS%2FPLANTs%2C%20I%20would%20like%20to%20ask%20about%20your%20plants." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+{{> footer}}
+{{> order-drawer}}
+{{> order-live}}
+{{> floating-wa}}
+  <noscript><p class="shop__noscript">Please enable JavaScript to browse the full plant collection and use the order list, or call us on <a href="tel:+233247394924">0247 394 924</a> or <a href="tel:+233505566600">050 556 6600</a>.</p></noscript>
+{{> mobile-bar}}
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://favsherbsplants.vercel.app/sitemap.xml

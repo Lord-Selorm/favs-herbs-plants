@@ -1,0 +1,26 @@
+  <dialog class="order-drawer" id="orderDrawer" aria-labelledby="orderTitle">
+    <div class="order-drawer__inner">
+      <header class="order-drawer__head">
+        <div>
+          <p class="eyebrow">Your selection</p>
+          <h2 class="order-drawer__title" id="orderTitle">Order list</h2>
+        </div>
+        <button class="order-drawer__close" id="orderClose" type="button" aria-label="Close order list"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </header>
+      <div class="order-drawer__body">
+        <ul class="order-list" id="orderList" aria-label="Plants in your order list"></ul>
+        <div class="order-empty" id="orderEmpty">
+          <span class="order-empty__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-bag"></use></svg></span>
+          <h3>Your list is empty</h3>
+          <p>Add plants from the collection. You can set how many of each plant you need before you send your list.</p>
+          <button class="btn btn--ghost" id="orderBrowse" type="button">Browse plants</button>
+        </div>
+      </div>
+      <footer class="order-drawer__foot" id="orderFoot" hidden>
+        <div class="order-drawer__summary"><span>Total</span><strong id="orderSummary">0 plants</strong></div>
+        <a class="btn order-send" id="orderSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> Send order on WhatsApp</a>
+        <p class="order-drawer__hint">We will confirm availability, prices and pickup or delivery on WhatsApp.</p>
+        <button class="order-clear" id="orderClear" type="button">Clear list</button>
+      </footer>
+    </div>
+  </dialog>

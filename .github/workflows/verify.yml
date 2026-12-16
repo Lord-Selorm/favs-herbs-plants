@@ -1,0 +1,26 @@
+name: Verify site
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build generated pages
+        run: npm run build
+
+      - name: Check data, links and generated output
+        run: npm run check
+
+      - name: Ensure generated files are committed
+        run: git diff --exit-code

@@ -1,0 +1,11 @@
+{
+  "name": "favs-herbs-plants",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static plant catalog and care site for FAVs HERBS/PLANTs",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/check.js",
+    "verify": "npm run build && npm run check"
+  }
+}
