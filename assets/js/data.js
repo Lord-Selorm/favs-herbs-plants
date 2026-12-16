@@ -11,6 +11,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "akukowesa akoko besa sweet basil kitchen herb",
+      "stock": "in-stock",
       "images": [
         "basil",
         "basil-2"
@@ -26,6 +27,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "blue tea butterfly pea pigeon wing",
+      "stock": "in-stock",
       "images": [
         "pigeon-wing",
         "pigeon-wing-2"
@@ -41,6 +43,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Moderate water",
       "keywords": "pomegranate fruit tree garden",
+      "stock": "in-stock",
       "images": [
         "pomegranate",
         "pomegranate-2"
@@ -57,6 +60,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Low water",
       "safety": "Toxic if chewed or eaten. Sap can irritate skin and eyes. Keep away from children and pets.",
       "keywords": "zz plant indoor ornamental toxic",
+      "stock": "in-stock",
       "images": [
         "zz-plant",
         "zz-plant-2"
@@ -72,6 +76,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Moderate water",
       "keywords": "kportsima newbouldia laevis boundary tree living fence",
+      "stock": "in-stock",
       "images": [
         "kportsima",
         "kportsima-2"
@@ -88,6 +93,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Low water",
       "safety": "The yellow sap can irritate skin and cause stomach upset if eaten. Keep away from young children and pets.",
       "keywords": "aloe vera succulent",
+      "stock": "in-stock",
       "images": [
         "aloe-vera",
         "aloe-vera-2"
@@ -103,6 +109,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Moderate to high water",
       "keywords": "aidan aidon prekese pr3k3s3 tetrapleura tetraptera",
+      "stock": "in-stock",
       "images": [
         "aidan-fruit",
         "aidan-fruit-2"
@@ -118,6 +125,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "ashoka false ashoka mast tree polyalthia longifolia monoon longifolium ornamental tree",
+      "stock": "in-stock",
       "images": [
         "ashoka",
         "ashoka-2"
@@ -133,6 +141,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Low to moderate water",
       "keywords": "lavender flowers calm tea",
+      "stock": "in-stock",
       "images": [
         "lavender",
         "lavender-2"
@@ -148,6 +157,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Moderate water",
       "keywords": "moringa miracle tree wellness",
+      "stock": "in-stock",
       "images": [
         "moringa",
         "moringa-2"
@@ -163,6 +173,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "guava psidium fruit tree",
+      "stock": "in-stock",
       "images": [
         "guava",
         "guava-2"
@@ -179,6 +190,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Low to moderate water",
       "safety": "Toxic if eaten, especially to pets and farm animals. Keep away from children and pets.",
       "keywords": "taimewu plant of life kalanchoe bryophyllum toxic",
+      "stock": "in-stock",
       "images": [
         "taimewu",
         "taimewu-2"
@@ -195,6 +207,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Regular water",
       "safety": "Thorns can scratch. Wear gloves when pruning and keep away from young children.",
       "keywords": "red rose rosa flowers gift garden thorny",
+      "stock": "in-stock",
       "images": [
         "red-rose",
         "red-rose-2"
@@ -210,6 +223,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "lemon lime citrus",
+      "stock": "in-stock",
       "images": [
         "lemon-lime",
         "lemon-lime-2"
@@ -225,6 +239,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun to part shade",
       "water": "Keep moist",
       "keywords": "spear mint mentha spicata",
+      "stock": "in-stock",
       "images": [
         "spear-mint",
         "spear-mint-2"
@@ -241,6 +256,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Keep roots moist",
       "safety": "Toxic to pets if eaten, and the sap can irritate skin. Keep away from children and pets.",
       "keywords": "yesumoja lucky bamboo dracaena toxic",
+      "stock": "in-stock",
       "images": [
         "lucky-bamboo",
         "lucky-bamboo-2"
@@ -256,6 +272,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "bitter leaves vernonia amygdalina",
+      "stock": "in-stock",
       "images": [
         "bitter-leaves",
         "bitter-leaves-2"
@@ -271,6 +288,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "coconut sapling plant palm cocos nucifera seedling fruit tree tropical",
+      "stock": "in-stock",
       "images": [
         "coconut",
         "coconut-2"
@@ -287,6 +305,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Moderate water",
       "safety": "Sap can irritate skin and eyes, and the plant is toxic if eaten. Keep away from children and pets.",
       "keywords": "tetrofa croton codiaeum variegatum red green foliage ornamental josephs coat toxic",
+      "stock": "in-stock",
       "images": [
         "tetrofa",
         "tetrofa-2"
@@ -302,6 +321,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "scent leaves ocimum gratissimum african basil",
+      "stock": "in-stock",
       "images": [
         "scent-leaves",
         "scent-leaves-2"
@@ -317,6 +337,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "hibiscus sobolo roselle hibiscus sabdariffa red calyces drink",
+      "stock": "in-stock",
       "images": [
         "hibiscus",
         "hibiscus-2"
@@ -333,6 +354,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Low to moderate water",
       "safety": "All parts are toxic if eaten, especially the seeds. Sap can irritate skin and eyes. Keep away from children and pets.",
       "keywords": "jetrofa jatropha curcas physic nut poisonous toxic hedge",
+      "stock": "in-stock",
       "images": [
         "jetrofa",
         "jetrofa-2"
@@ -349,6 +371,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Moderate water",
       "safety": "Use the leaves as tea only in small amounts and for short periods. Avoid if pregnant, breastfeeding or if you have liver or bile problems.",
       "keywords": "bolde boldo peumus boldus tea caution",
+      "stock": "in-stock",
       "images": [
         "bolde",
         "bolde-2"
@@ -364,6 +387,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "soursop graviola annona muricata",
+      "stock": "in-stock",
       "images": [
         "soursop",
         "soursop-2"
@@ -379,6 +403,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Moderate water",
       "keywords": "cotton plant gossypium",
+      "stock": "in-stock",
       "images": [
         "cotton-plant",
         "cotton-plant-2"
@@ -395,6 +420,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Low water",
       "safety": "Toxic if eaten, and the sap can irritate skin. Keep away from children and pets.",
       "keywords": "snake plant sansevieria dracaena toxic",
+      "stock": "in-stock",
       "images": [
         "snake-plant",
         "snake-plant-2"
@@ -411,6 +437,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Low to moderate water",
       "safety": "All parts are toxic if eaten, and the sap can irritate skin and eyes. Keep away from children and pets.",
       "keywords": "oleander nerium toxic poisonous pink flowers hedge",
+      "stock": "in-stock",
       "images": [
         "oleander",
         "oleander-2"
@@ -427,6 +454,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Low water",
       "safety": "Thorns can scratch. Sap can irritate skin and eyes, and the plant is toxic if eaten. Keep away from children and pets.",
       "keywords": "crown of thorns euphorbia milii succulent thorny",
+      "stock": "in-stock",
       "images": [
         "crown-of-thorns",
         "crown-of-thorns-2"
@@ -443,6 +471,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Regular water",
       "safety": "All parts are toxic if eaten. Keep away from children and pets.",
       "keywords": "night blooming jasmine cestrum nocturnum lady of the night fragrant",
+      "stock": "in-stock",
       "images": [
         "night-blooming-jasmine",
         "night-blooming-jasmine-2"
@@ -458,6 +487,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "nyanya nyenya nyanyra bitter melon bitter gourd momordica charantia climbing vine",
+      "stock": "in-stock",
       "images": [
         "nyanya",
         "nyanya-2"
@@ -473,6 +503,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "noni morinda citrifolia indian mulberry fruit tree medicinal",
+      "stock": "in-stock",
       "images": [
         "noni",
         "noni-2"
@@ -488,6 +519,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "sunflower helianthus annuus yellow flower seeds",
+      "stock": "in-stock",
       "images": [
         "sunflower",
         "sunflower-2"
@@ -504,6 +536,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Low to moderate water",
       "safety": "All parts are toxic if eaten, and the sap can irritate skin and eyes. Keep away from children and pets.",
       "keywords": "yellow oleander cascabela thevetia thevetia peruviana toxic yellow flowers",
+      "stock": "in-stock",
       "images": [
         "yellow-oleander",
         "yellow-oleander-2"
@@ -520,6 +553,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Low to moderate water",
       "safety": "Toxic if eaten, and the sap can irritate skin and eyes. Keep away from children and pets.",
       "keywords": "bellyache bush jatropha gossypiifolia cotton leaf physic nut toxic red flowers",
+      "stock": "in-stock",
       "images": [
         "bellyache-bush",
         "bellyache-bush-2"
@@ -535,6 +569,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "candle bush senna alata ringworm bush candelabra yellow flowers medicinal",
+      "stock": "in-stock",
       "images": [
         "candle-bush",
         "candle-bush-2"
@@ -551,6 +586,7 @@ window.FAVS_PLANT_DATA = {
       "water": "Regular water",
       "safety": "All parts contain nicotine and are toxic if eaten. Nicotine can pass into the body through the skin when handling wet leaves. Keep away from children and pets.",
       "keywords": "bonto tawa tobacco nicotiana tabacum poisonous nicotine traditional herb",
+      "stock": "in-stock",
       "images": [
         "bonto",
         "bonto-2"
@@ -566,6 +602,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "pear pyrus communis fruit tree",
+      "stock": "in-stock",
       "images": [
         "pear",
         "pear-2"
@@ -581,6 +618,7 @@ window.FAVS_PLANT_DATA = {
       "light": "Full sun",
       "water": "Regular water",
       "keywords": "holy basil tulsi ocimum tenuiflorum sacred herb tea wellness",
+      "stock": "in-stock",
       "images": [
         "holy-basil",
         "holy-basil-2"

@@ -1030,6 +1030,32 @@ svg { flex: none; }
   color: var(--text);
   flex: 1;
 }
+
+.product-card__stock {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.product-card__stock--low-stock { color: #9a6b00; }
+.product-card__stock--out-of-stock { color: #9a2b2b; }
+.btn.is-disabled { opacity: .55; pointer-events: none; }
+
+.bundles__grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.bundle-card { background: var(--card, #fff); border: 1px solid var(--line, #e5e5e5); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.bundle-card h3 { margin: 0; font-size: 18px; }
+.bundle-card p { margin: 0; font-size: 14px; color: var(--text); }
+.bundle-card__plants { font-size: 12px; color: var(--muted, #666); }
+.bundle-card .btn { margin-top: 8px; align-self: flex-start; }
+.calendar-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.calendar-card { background: var(--card, #fff); border: 1px solid var(--line, #e5e5e5); border-radius: 12px; padding: 14px; }
+.calendar-card strong { display: block; margin-bottom: 6px; }
+.video-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.video-card { padding: 12px 16px; border: 1px solid var(--line, #e5e5e5); border-radius: 12px; text-decoration: none; color: var(--ink, #111); font-weight: 600; }
+.plant-of-month__grid { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; align-items: center; }
+.plant-of-month__grid img { width: 100%; height: auto; border-radius: 18px; }
+@media (max-width: 760px) { .plant-of-month__grid { grid-template-columns: 1fr; } }
 .product-card__care {
   display: flex;
   flex-wrap: wrap;

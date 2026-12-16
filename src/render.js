@@ -66,14 +66,16 @@ function card(plant, index, config) {
         <p class="product-card__botanical">${escapeHtml(plant.botanical)}</p>
         <h3 class="product-card__name"><a href="${detail}">${name}</a></h3>
         <p class="product-card__desc">${escapeHtml(plant.description)}</p>
+
         <div class="product-card__care">
           <span class="care-chip">${sunIcon}${escapeHtml(plant.light)}</span>
           <span class="care-chip">${dropIcon}${escapeHtml(plant.water)}</span>
         </div>
         ${plant.safety ? `<p class="product-card__safety"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alert"></use></svg><span>${escapeHtml(plant.safety)}</span></p>` : ''}
+        ${plant.stock && plant.stock !== 'in-stock' ? `<p class="product-card__stock product-card__stock--${plant.stock}">${plant.stock === 'low-stock' ? 'Low stock' : 'Out of stock'}</p>` : ''}
         <div class="product-card__actions">
           <a class="product-card__ask" href="${waLink(plant.name, config.phoneIntl)}" target="_blank" rel="noopener" aria-label="Ask about ${name} on WhatsApp">${waIcon}</a>
-          <button class="product-card__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
+          ${plant.stock === 'out-of-stock' ? `<span class="product-card__stock product-card__stock--out-of-stock">Out of stock</span>` : `<button class="product-card__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>`}
           <div class="qty" data-order-qty="${plant.image}" hidden>
             <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
             <span data-order-value>0</span>
@@ -186,7 +188,7 @@ function plantDetailContent(plant, plants, config) {
               </div>
               ${careNote}
                             <div class="plant-actions">
-                <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to cart</button>
+                                 ${plant.stock === 'out-of-stock' ? `<span class="btn btn--primary plant-actions__add is-disabled" aria-disabled="true">Out of stock</span>` : `<button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to cart</button>`}
                 <button class="btn btn--ghost plant-actions__share" type="button" data-plant-share aria-label="Share ${name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg> Share</button>
                 <div class="qty qty--large" data-order-qty="${plant.image}" hidden>
                   <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
@@ -194,6 +196,7 @@ function plantDetailContent(plant, plants, config) {
                   <button type="button" data-order-step="${plant.image}" data-step="1" aria-label="Add one ${name}">+</button>
                 </div>
                 <a class="btn btn--ghost plant-actions__ask" href="${waLink(plant.name, config.phoneIntl)}" target="_blank" rel="noopener">${waIcon} Ask on WhatsApp</a>
+                <a class="btn btn--ghost plant-actions__photo" href="https://wa.me/${config.phoneIntl}?text=${encodeURIComponent('Hello FAVs HERBS/PLANTs, I need help with my ' + plant.name + '. I will send a photo.')}" target="_blank" rel="noopener">${waIcon} Send a photo for help</a>
               </div>
               <p class="plant-detail__note">We confirm prices, pot sizes and pickup or delivery on WhatsApp. <a href="care.html#safety">Read plant safety tips</a>.</p>
             </div>

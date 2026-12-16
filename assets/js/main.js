@@ -186,14 +186,16 @@ function card(p,index){
       <p class="product-card__botanical">${escapeHtml(p.botanical)}</p>
       <h3 class="product-card__name"><a href="${detail}">${escapeHtml(p.name)}</a></h3>
       <p class="product-card__desc">${escapeHtml(p.description)}</p>
+
       <div class="product-card__care">
         <span class="care-chip">${sunIcon}${escapeHtml(p.light)}</span>
         <span class="care-chip">${dropIcon}${escapeHtml(p.water)}</span>
       </div>
       ${p.safety?`<p class="product-card__safety"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-alert"></use></svg><span>${escapeHtml(p.safety)}</span></p>`:''}
+      ${p.stock && p.stock !== 'in-stock' ? `<p class="product-card__stock product-card__stock--${p.stock}">${p.stock === 'low-stock' ? 'Low stock' : 'Out of stock'}</p>` : ''}
       <div class="product-card__actions">
         <a class="product-card__ask" href="${waLink(p.name)}" target="_blank" rel="noopener" aria-label="Ask about ${escapeHtml(p.name)} on WhatsApp">${waIcon}</a>
-        <button class="product-card__add" type="button" data-order-add="${p.image}" aria-label="Add ${escapeHtml(p.name)} to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
+        ${p.stock === 'out-of-stock' ? `<span class="product-card__stock product-card__stock--out-of-stock">Out of stock</span>` : `<button class="product-card__add" type="button" data-order-add="${p.image}" aria-label="Add ${escapeHtml(p.name)} to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>`}
         <div class="qty" data-order-qty="${p.image}" hidden>
           <button type="button" data-order-step="${p.image}" data-step="-1" aria-label="Remove one ${escapeHtml(p.name)}">&minus;</button>
           <span data-order-value>0</span>
@@ -429,7 +431,7 @@ function renderPlantPage(){
             </div>
             ${careNote}
                         <div class="plant-actions">
-              <button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to cart</button>
+              ${plant.stock === 'out-of-stock' ? `<span class="btn btn--primary plant-actions__add is-disabled" aria-disabled="true">Out of stock</span>` : `<button class="btn btn--primary plant-actions__add" type="button" data-order-add="${plant.image}" aria-label="Add ${name} to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to cart</button>`}
               <button class="btn btn--ghost plant-actions__share" type="button" data-plant-share aria-label="Share ${name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg> Share</button>
               <div class="qty qty--large" data-order-qty="${plant.image}" hidden>
                 <button type="button" data-order-step="${plant.image}" data-step="-1" aria-label="Remove one ${name}">&minus;</button>
@@ -437,6 +439,7 @@ function renderPlantPage(){
                 <button type="button" data-order-step="${plant.image}" data-step="1" aria-label="Add one ${name}">+</button>
               </div>
               <a class="btn btn--ghost plant-actions__ask" href="${waLink(plant.name)}" target="_blank" rel="noopener">${waIcon} Ask on WhatsApp</a>
+                            <a class="btn btn--ghost plant-actions__photo" href="https://wa.me/${PHONE_INTL}?text=${encodeURIComponent('Hello FAVs HERBS/PLANTs, I need help with my ' + plant.name + '. I will send a photo.')}" target="_blank" rel="noopener">${waIcon} Send a photo for help</a>
             </div>
             <p class="plant-detail__note">We confirm prices, pot sizes and pickup or delivery on WhatsApp. <a href="care.html#safety">Read plant safety tips</a>.</p>
           </div>
@@ -873,6 +876,33 @@ function initCounters(){
   counters.forEach(element=>counterObserver.observe(element));
 }
 
+const BUNDLES = [
+  { name: 'Kitchen herb starter', desc: 'Basil, spearmint, scent leaves and holy basil for everyday cooking.', slugs: ['basil','spear-mint','scent-leaves','holy-basil'] },
+  { name: 'Easy indoor greens', desc: 'ZZ plant, snake plant, lucky bamboo and ashoka for home and office.', slugs: ['zz-plant','snake-plant','lucky-bamboo','ashoka'] },
+  { name: 'Garden fruit trio', desc: 'Guava, lemon or lime and pear for a small fruit garden.', slugs: ['guava','lemon-lime','pear'] },
+  { name: 'Tea and calm kit', desc: 'Blue tea, lavender, hibiscus and moringa for teas and wellness.', slugs: ['pigeon-wing','lavender','hibiscus','moringa'] }
+];
+function renderBundles(){
+  const host = document.getElementById('bundlesGrid');
+  if(!host) return;
+  host.innerHTML = BUNDLES.map(b => `
+    <article class="bundle-card">
+      <h3>${escapeHtml(b.name)}</h3>
+      <p>${escapeHtml(b.desc)}</p>
+      <p class="bundle-card__plants">${b.slugs.map(s => escapeHtml((plantsByImage.get(s)||{}).name || s)).join(' · ')}</p>
+      <button class="btn btn--primary" type="button" data-bundle-add="${b.slugs.join(',')}" aria-label="Add ${escapeHtml(b.name)} to cart">Add kit to cart</button>
+    </article>`).join('');
+}
+renderBundles();
+document.addEventListener('click', event => {
+  const btn = event.target.closest('[data-bundle-add]');
+  if(!btn) return;
+  btn.dataset.bundleAdd.split(',').forEach(slug => {
+    const plant = plantsByImage.get(slug.trim());
+    if(plant) setQty(slug.trim(), (order[slug.trim()] || 0) + 1);
+  });
+  showToast('Kit added to your cart.', {label:'View cart', onClick:openOrder});
+});
 renderFeatured();
 initMatcher();
 renderCareDirectory();
