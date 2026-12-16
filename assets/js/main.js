@@ -456,6 +456,39 @@ const orderBrowse=document.getElementById('orderBrowse');
 const orderClose=document.getElementById('orderClose');
 const orderLive=document.getElementById('orderLive');
 
+const SHOP_CATEGORIES=['herbs','flowers','fruits','indoor'];
+function syncFilterButtons(category){
+  document.querySelectorAll('.filter').forEach(button=>{
+    const active=button.dataset.filter===category;
+    button.classList.toggle('is-active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+}
+function syncShopUrl(){
+  if(!productGrid) return;
+  const params=new URLSearchParams(location.search);
+  if(state.category==='all') params.delete('category');
+  else params.set('category',state.category);
+  if(state.hideSafety) params.set('hideSafety','1');
+  else params.delete('hideSafety');
+  const query=params.toString();
+  const nextUrl=location.pathname+(query?`?${query}`:'')+location.hash;
+  const currentUrl=location.pathname+location.search+location.hash;
+  if(nextUrl===currentUrl) return;
+  try{ history.replaceState(null,'',nextUrl); }catch(error){ /* URL still works for this page view */ }
+}
+function applyShopUrl(){
+  if(!productGrid) return;
+  const params=new URLSearchParams(location.search);
+  const category=params.get('category');
+  const hideSafety=String(params.get('hideSafety')||'').toLowerCase();
+  state.category=SHOP_CATEGORIES.includes(category)?category:'all';
+  state.hideSafety=hideSafety==='1'||hideSafety==='true';
+  syncFilterButtons(state.category);
+  syncSafetySwitch();
+  renderProducts();
+  syncShopUrl();
+}
 function normalize(value){
   return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 }
@@ -850,12 +883,9 @@ orderClear.addEventListener('click',()=>{
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setCategory(category,shouldScroll=false){
   state.category=category;
-  document.querySelectorAll('.filter').forEach(button=>{
-    const active=button.dataset.filter===category;
-    button.classList.toggle('is-active',active);
-    button.setAttribute('aria-pressed',String(active));
-  });
+  syncFilterButtons(category);
   renderProducts();
+  syncShopUrl();
   if(shouldScroll){
     document.getElementById('shop').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
   }
@@ -872,6 +902,7 @@ if(hideSafetyToggle){
     state.hideSafety=hideSafetyToggle.checked;
     syncSafetySwitch();
     renderProducts();
+    syncShopUrl();
   });
 }
 if(searchInput){
@@ -1000,16 +1031,7 @@ renderCareDirectory();
 renderSafetyPlants();
 renderPlantPage();
 if(productGrid){
-  const initialCategory=new URLSearchParams(location.search).get('category');
-  if(['herbs','flowers','fruits','indoor'].includes(initialCategory)){
-    state.category=initialCategory;
-    document.querySelectorAll('.filter').forEach(button=>{
-      const active=button.dataset.filter===initialCategory;
-      button.classList.toggle('is-active',active);
-      button.setAttribute('aria-pressed',String(active));
-    });
-  }
-  renderProducts();
+  applyShopUrl();
 }
 syncOrderUI();
 initReveal();
