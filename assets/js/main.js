@@ -58,28 +58,30 @@ const plants = [
     description: 'Architectural stems with glossy, deep-green leaves. Almost impossible to upset, it is perfect for busy homes and offices.',
     light: 'Low to bright light',
     water: 'Low water',
-    keywords: 'zz plant indoor ornamental'
+    safety: 'Toxic if chewed or eaten. Sap can irritate skin and eyes. Keep away from children and pets.',
+    keywords: 'zz plant indoor ornamental toxic'
   },
   {
     name: 'Kportsima (Newbouldia)',
     botanical: 'Newbouldia laevis',
     category: 'herbs',
     image: 'kportsima',
-    alt: 'Kportsima plant with glossy leaves and lilac flowers in a terracotta pot',
-    description: 'A treasured West African plant with glossy leaves and pretty lilac flowers. Grows into a strong, useful tree.',
+    alt: 'Kportsima (Newbouldia laevis) shrub with glossy pinnate leaves and clusters of lilac trumpet flowers in a terracotta pot',
+    description: 'A treasured West African tree with glossy, wavy-edged leaves and clusters of lilac trumpet flowers. It is often planted as a living fence, shade tree or bold ornamental.',
     light: 'Full sun',
     water: 'Moderate water',
-    keywords: 'kportsima newbouldia laevis boundary tree'
+    keywords: 'kportsima newbouldia laevis boundary tree living fence'
   },
   {
     name: 'Aloe Vera',
-    botanical: 'Aloe barbadensis miller',
+    botanical: 'Aloe barbadensis Mill.',
     category: 'herbs',
     image: 'aloe-vera',
     alt: 'Thick green aloe vera leaves in a terracotta pot',
     description: 'A low-care succulent with thick, soothing leaves. Happy on a sunny windowsill or a bright balcony.',
     light: 'Bright light',
     water: 'Low water',
+    safety: 'The yellow sap can irritate skin and cause stomach upset if eaten. Keep away from young children and pets.',
     keywords: 'aloe vera succulent'
   },
   {
@@ -94,15 +96,15 @@ const plants = [
     keywords: 'aidan aidon prekese pr3k3s3 tetrapleura tetraptera'
   },
   {
-    name: 'Ashoka (Money Plant)',
-    botanical: 'Epipremnum aureum',
+    name: 'Ashoka (False Ashoka)',
+    botanical: 'Polyalthia longifolia',
     category: 'indoor',
     image: 'ashoka',
-    alt: 'Variegated green and gold money plant trailing from a cream pot',
-    description: 'Glossy, heart-shaped leaves marbled in green and gold. A lucky, trailing beauty that brightens shelves and corners.',
-    light: 'Bright, indirect light',
-    water: 'Low to moderate water',
-    keywords: 'ashoka money plant pothos epipremnum'
+    alt: 'Young false ashoka tree in a terracotta pot with slender branches and long, narrow, wavy green leaves',
+    description: 'A tall, graceful evergreen tree with long, narrow, wavy leaves that hang like a curtain. It makes an elegant screen or avenue tree in warm, sunny gardens. Also called mast tree.',
+    light: 'Full sun',
+    water: 'Regular water',
+    keywords: 'ashoka false ashoka mast tree polyalthia longifolia monoon longifolium ornamental tree'
   },
   {
     name: 'Lavender',
@@ -146,18 +148,20 @@ const plants = [
     description: 'A remarkable succulent that grows tiny plantlets on the edges of its leaves. Easy to grow and full of life.',
     light: 'Bright light',
     water: 'Low to moderate water',
-    keywords: 'taimewu plant of life kalanchoe bryophyllum'
+    safety: 'Toxic if eaten, especially to pets and farm animals. Keep away from children and pets.',
+    keywords: 'taimewu plant of life kalanchoe bryophyllum toxic'
   },
   {
     name: 'Red Rose',
     botanical: 'Rosa',
     category: 'flowers',
     image: 'red-rose',
-    alt: 'Three velvety red roses with buds and dark green leaves in a cream vase',
-    description: 'Classic velvety red blooms for gardens, gifts and cut flowers. A timeless beauty that says what words cannot.',
+    alt: 'Red rose bush in a terracotta pot with deep red blooms, buds and green leaves',
+    description: 'Classic velvety red blooms on a thorny garden shrub. Grow it in a sunny spot and enjoy fresh roses for gifts, bouquets and the garden.',
     light: 'Full sun',
     water: 'Regular water',
-    keywords: 'red rose rosa flowers gift'
+    safety: 'Thorns can scratch. Wear gloves when pruning and keep away from young children.',
+    keywords: 'red rose rosa flowers gift garden thorny'
   },
   {
     name: 'Lemon / Lime',
@@ -190,7 +194,8 @@ const plants = [
     description: 'Graceful green stalks said to bring luck and positive energy. A thoughtful gift and an easy-care desk companion.',
     light: 'Bright, indirect light',
     water: 'Keep roots moist',
-    keywords: 'yesumoja lucky bamboo dracaena'
+    safety: 'Toxic to pets if eaten, and the sap can irritate skin. Keep away from children and pets.',
+    keywords: 'yesumoja lucky bamboo dracaena toxic'
   },
   {
     name: 'Bitter Leaves',
@@ -215,15 +220,16 @@ const plants = [
     keywords: 'coconut cocos nucifera tropical'
   },
   {
-    name: 'Red/Green Tetrofa',
-    botanical: 'Ornamental foliage plant',
+    name: 'Red/Green Tetrofa (Croton)',
+    botanical: 'Codiaeum variegatum',
     category: 'indoor',
     image: 'tetrofa',
-    alt: 'Red and green tetrofa shrub with burgundy new leaves and deep green mature leaves',
-    description: 'Vivid burgundy-red new leaves fade into deep green as they mature. A colourful shrub that makes a bold statement in any space.',
+    alt: 'Red and green croton (tetrofa) shrub with glossy, brightly patterned leaves in a terracotta pot',
+    description: 'A bold ornamental shrub with thick, glossy leaves splashed in red, green, orange and gold. Its vivid foliage makes a bright statement in a pot, border or sunlit room.',
     light: 'Bright light',
     water: 'Moderate water',
-    keywords: 'tetrofa red green foliage ornamental'
+    safety: 'Sap can irritate skin and eyes, and the plant is toxic if eaten. Keep away from children and pets.',
+    keywords: 'tetrofa croton codiaeum variegatum red green foliage ornamental josephs coat toxic'
   },
   {
     name: 'Scent Leaves',
@@ -241,33 +247,35 @@ const plants = [
     botanical: 'Hibiscus sabdariffa',
     category: 'flowers',
     image: 'hibiscus',
-    alt: 'Bright red hibiscus flower with buds and glossy leaves in a terracotta pot',
-    description: 'Bold crimson blooms that bring a tropical glow to any sunny spot. A cheerful flowering plant for gardens and large pots.',
+    alt: 'Sobolo (roselle) plant in a terracotta pot with lobed green leaves, a pale yellow flower with a red centre and bright red calyces',
+    description: 'A sun-loving shrub grown for its bright red, fleshy calyces. Use them to make sobolo, a refreshing deep-red drink, or enjoy the plant as a tropical garden beauty.',
     light: 'Full sun',
     water: 'Regular water',
-    keywords: 'hibiscus sobolo roselle flower'
+    keywords: 'hibiscus sobolo roselle hibiscus sabdariffa red calyces drink'
   },
   {
-    name: 'Jetrofa',
+    name: 'Jetrofa (Physic Nut)',
     botanical: 'Jatropha curcas',
     category: 'fruits',
     image: 'jetrofa',
-    alt: 'Jetrofa plant with lobed green leaves and flower clusters in a terracotta pot',
-    description: 'A tough, sun-loving shrub with lobed green leaves and clusters of greenish-yellow flowers. A useful tree for hedges and dry gardens.',
+    alt: 'Jetrofa (Jatropha curcas) plant with lobed green leaves and clusters of greenish-yellow flowers in a terracotta pot',
+    description: 'A tough, sun-loving shrub with lobed green leaves and clusters of greenish-yellow flowers. It is grown for hedges and dry gardens, but its seeds and sap are poisonous.',
     light: 'Full sun',
     water: 'Low to moderate water',
-    keywords: 'jetrofa jatropha curcas'
+    safety: 'All parts are toxic if eaten, especially the seeds. Sap can irritate skin and eyes. Keep away from children and pets.',
+    keywords: 'jetrofa jatropha curcas physic nut poisonous toxic hedge'
   },
   {
     name: 'Bolde',
-    botanical: 'Boldo • Peumus boldus',
+    botanical: 'Peumus boldus',
     category: 'herbs',
     image: 'bolde',
     alt: 'Bolde plant with rounded grey-green leaves and tiny pale flowers in a ceramic pot',
-    description: 'A small evergreen shrub with soft grey-green, aromatic leaves. Traditionally brewed as a soothing after-meal tea.',
+    description: 'A small evergreen shrub with soft grey-green, aromatic leaves. Traditionally brewed as a small after-meal tea.',
     light: 'Bright light',
     water: 'Moderate water',
-    keywords: 'bolde boldo peumus boldus'
+    safety: 'Use the leaves as tea only in small amounts and for short periods. Avoid if pregnant, breastfeeding or if you have liver or bile problems.',
+    keywords: 'bolde boldo peumus boldus tea caution'
   },
   {
     name: 'Soursop (Graviola)',
@@ -300,7 +308,8 @@ const plants = [
     description: 'Upright sword-like leaves with silver banding and golden edges. Tough, sculptural and happy with very little fuss.',
     light: 'Low to bright light',
     water: 'Low water',
-    keywords: 'snake plant sansevieria dracaena'
+    safety: 'Toxic if eaten, and the sap can irritate skin. Keep away from children and pets.',
+    keywords: 'snake plant sansevieria dracaena toxic'
   },
   {
     name: 'Oleander',
@@ -311,7 +320,7 @@ const plants = [
     description: 'A tough, sun-loving shrub with clusters of pink funnel-shaped blooms and narrow, lance-shaped leaves. It grows well in warm gardens and makes a strong hedge or screen.',
     light: 'Full sun',
     water: 'Low to moderate water',
-    safety: 'Toxic if eaten. Keep away from children and pets.',
+    safety: 'All parts are toxic if eaten, and the sap can irritate skin and eyes. Keep away from children and pets.',
     keywords: 'oleander nerium toxic poisonous pink flowers hedge'
   },
   {
@@ -323,7 +332,7 @@ const plants = [
     description: 'A tough flowering succulent with thick, thorny stems and clusters of small pink-red flower bracts. It loves bright sun and needs little water once settled.',
     light: 'Full sun to bright light',
     water: 'Low water',
-    safety: 'Thorns can scratch, and sap can irritate skin. Keep away from children and pets.',
+    safety: 'Thorns can scratch. Sap can irritate skin and eyes, and the plant is toxic if eaten. Keep away from children and pets.',
     keywords: 'crown of thorns euphorbia milii succulent thorny'
   },
   {
@@ -380,7 +389,7 @@ const plants = [
     description: 'A tough tropical shrub with long, narrow glossy leaves and bright funnel-shaped yellow flowers. It loves the sun and needs little care, but every part of the plant is toxic.',
     light: 'Full sun',
     water: 'Low to moderate water',
-    safety: 'All parts are toxic if eaten. Keep away from children and pets.',
+    safety: 'All parts are toxic if eaten, and the sap can irritate skin and eyes. Keep away from children and pets.',
     keywords: 'yellow oleander cascabela thevetia thevetia peruviana toxic yellow flowers'
   },
   {
@@ -392,7 +401,7 @@ const plants = [
     description: 'A striking tropical shrub with dark bronze-purple leaves, small red flowers and round green seed pods. It grows fast in hot, sunny spots and adds rich colour to a garden.',
     light: 'Full sun',
     water: 'Low to moderate water',
-    safety: 'Toxic if eaten, and the sap can irritate skin. Keep away from children and pets.',
+    safety: 'Toxic if eaten, and the sap can irritate skin and eyes. Keep away from children and pets.',
     keywords: 'bellyache bush jatropha gossypiifolia cotton leaf physic nut toxic red flowers'
   },
   {
@@ -405,6 +414,18 @@ const plants = [
     light: 'Full sun',
     water: 'Regular water',
     keywords: 'candle bush senna alata ringworm bush candelabra yellow flowers medicinal'
+  },
+  {
+    name: 'Bonto (Tobacco)',
+    botanical: 'Nicotiana tabacum',
+    category: 'herbs',
+    image: 'bonto',
+    alt: 'Bonto (tobacco) plant with large broad green leaves and clusters of pink trumpet-shaped flowers in a terracotta pot',
+    description: 'A tall, leafy herb with large, broad green leaves and clusters of pink, trumpet-shaped flowers. Also called tawa in Twi, its leaves are used to make tobacco, and it has a place in traditional medicine. It is not a food plant.',
+    light: 'Full sun',
+    water: 'Regular water',
+    safety: 'All parts contain nicotine and are toxic if eaten. Nicotine can pass into the body through the skin when handling wet leaves. Keep away from children and pets.',
+    keywords: 'bonto tawa tobacco nicotiana tabacum poisonous nicotine traditional herb'
   }
 ];
 
