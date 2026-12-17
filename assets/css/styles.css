@@ -868,6 +868,34 @@ svg { flex: none; }
   margin-bottom: 22px;
 }
 .shop__options .shop__count { margin: 0; }
+.shop__filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.shop__select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.shop__select select {
+  padding: 8px 28px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #FFFDF9;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shop__select select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(23, 61, 43, .18);
+}
 .safety-switch {
   display: inline-flex;
   align-items: center;

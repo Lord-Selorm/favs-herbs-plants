@@ -27,6 +27,8 @@ function escapeHtml(value){
 let state={category:'all',query:'',hideSafety:false,light:'',care:''};
 const searchInput=document.getElementById('plantSearch');
 const hideSafetyToggle=document.getElementById('hideSafety');
+const lightSelect=document.getElementById('plantLight');
+const careSelect=document.getElementById('plantCare');
 const searchClear=document.getElementById('searchClear');
 const resultsCount=document.getElementById('resultsCount');
 const productGrid=document.getElementById('productGrid');
@@ -138,6 +140,8 @@ function applyShopUrl(){
   state.hideSafety=hideSafety==='1'||hideSafety==='true'||safe==='1'||safe==='true';
   state.light=LIGHT_LABELS[light]?light:'';
   state.care=CARE_LABELS[care]?care:'';
+  if(lightSelect) lightSelect.value=state.light;
+  if(careSelect) careSelect.value=state.care;
   state.query=params.get('q')||'';
   if(searchInput) searchInput.value=state.query;
   updateSearchClear();
@@ -754,6 +758,10 @@ function setCategory(category,shouldScroll=false){
   }
 }
 function updateSearchClear(){searchClear.hidden=!state.query.trim();}
+function syncFilterSelects(){
+  if(lightSelect) lightSelect.value=state.light;
+  if(careSelect) careSelect.value=state.care;
+}
 function syncSafetySwitch(){
   if(!hideSafetyToggle) return;
   hideSafetyToggle.checked=state.hideSafety;
@@ -772,6 +780,20 @@ if(searchInput){
   searchInput.addEventListener('input',()=>{
     state.query=searchInput.value;
     updateSearchClear();
+    renderProducts();
+    syncShopUrl();
+  });
+}
+if(lightSelect){
+  lightSelect.addEventListener('change',()=>{
+    state.light=lightSelect.value;
+    renderProducts();
+    syncShopUrl();
+  });
+}
+if(careSelect){
+  careSelect.addEventListener('change',()=>{
+    state.care=careSelect.value;
     renderProducts();
     syncShopUrl();
   });
@@ -803,6 +825,7 @@ if(resetFilters){
     state.light='';
     state.care='';
     syncSafetySwitch();
+    syncFilterSelects();
     updateSearchClear();
     setCategory('all');
   });
@@ -813,6 +836,7 @@ if(clearQuickFilters){
     state.care='';
     state.hideSafety=false;
     syncSafetySwitch();
+    syncFilterSelects();
     renderProducts();
     syncShopUrl();
   });

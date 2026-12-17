@@ -391,9 +391,9 @@
         <div data-reveal>
           <p class="eyebrow">The full collection</p>
           <h1 class="page-hero__title">Find your next <em>green.</em></h1>
-          <p class="page-hero__lead">36 plants, each chosen for healthy growth and good looks. Open any plant to read its own planting guide, or add it to your cart and send one WhatsApp message.</p>
+          <p class="page-hero__lead">38 plants, each chosen for healthy growth and good looks. Open any plant to read its own planting guide, or add it to your cart and send one WhatsApp message.</p>
           <div class="page-hero__tags">
-            <span class="page-hero__tag">36 plants</span>
+            <span class="page-hero__tag">38 plants</span>
             <span class="page-hero__tag">4 plant groups</span>
             <span class="page-hero__tag">WhatsApp ordering</span>
             <span class="page-hero__tag">Planting guides</span>
@@ -433,11 +433,15 @@
         </div>
         <div class="shop__options" data-reveal>
           <p class="shop__count" id="resultsCount" aria-live="polite">Showing all 38 plants</p>
-          <label class="safety-switch" for="hideSafety">
-            <input type="checkbox" id="hideSafety">
-            <span class="safety-switch__track" aria-hidden="true"><span class="safety-switch__thumb"></span></span>
-            <span class="safety-switch__text">Hide plants with safety notes</span>
-          </label>
+          <div class="shop__filters">
+            <label class="shop__select"><span>Light</span><select id="plantLight" aria-label="Filter by light"><option value="">Any light</option><option value="sun">Full sun</option><option value="bright">Bright / indirect</option><option value="low">Low light</option></select></label>
+            <label class="shop__select"><span>Care</span><select id="plantCare" aria-label="Filter by care"><option value="">Any care</option><option value="low">Low-effort</option><option value="regular">Regular care</option></select></label>
+            <label class="safety-switch" for="hideSafety">
+              <input type="checkbox" id="hideSafety">
+              <span class="safety-switch__track" aria-hidden="true"><span class="safety-switch__thumb"></span></span>
+              <span class="safety-switch__text">Hide plants with safety notes</span>
+            </label>
+          </div>
         </div>
         <div class="shop__active-filters" id="shopActiveFilters" hidden data-reveal>
           <span id="shopActiveFilterText"></span>
